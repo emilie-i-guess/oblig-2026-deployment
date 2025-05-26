@@ -6,11 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="assets/styles/poster.css">
   <link rel="stylesheet" href="assets/styles/style.css">
-  <!-- 
-        Scripts should be placed at the end of the body or here in the <head> using defer. 
-        This option is considered more modern and provides slightly better performance in most cases.
-  -->
-  <script src="scripts/poster.js" defer></script>
+  <script src="assets/scripts/poster.js" defer></script>
   <title>Poster Viewer</title>
 </head>
 
@@ -20,14 +16,34 @@
     <div id="width-display" class="width-display"></div>
     <div id="poster-container" class="poster">
       <!-- IDG1293 - Oblig 2 code -->
-      <h1>Er du mye på webben?</h1>
+      <div class="header">
+        <div id="left">
+          <h1>Webben og planeten vår</h1>
+          <p>Oppdag webbens skjulte innvirkning på planeten</p>
+        </div>
+        <div id="right">
+          <p>Internett er helt supert, men det trenger strøm for å fungere</p>
+        </div>
+      </div>
+      <div id="nettverk"><img src="assets/img/midbak1.svg" alt="nettverk"></div>
 
-      <div id="kloden"><img src="assets/img/kloden.svg" alt="trist jordklode"></div>
-
-      <div class="strøm">
-        <p>Når du er på Internett, bruker du <span class="bold">strøm.</span></p>
+      <div class="gass_lyn">
+        <p> Elektrisiteten som brukes av nettet kan føre til noe som kalles drivhusgasser</p>
+        <div id="gass">
+          <svg xmlns="http://www.w3.org/2000/svg" width="200" height="100" viewBox="0 0 200 100">
+            <image href="assets/img/gass.svg" x="0" y="0" width="75" height="75">
+              <!-- Bouncing animation -->
+              <animate
+                attributeName="y"
+                values="35;30;35"
+                dur="1s"
+                keyTimes="0;0.5;1"
+                repeatCount="indefinite" />
+            </image>
+          </svg>
+        </div>
         <div id="lyn">
-          <svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100">
+          <svg xmlns="http://www.w3.org/2000/svg" width="75" height="75" viewBox="0 0 200 100">
             <image href="assets/img/lyn.svg" x="0" y="0" width="100" height="100">
               <animate
                 attributeName="x"
@@ -48,34 +64,19 @@
         </div>
       </div>
 
+        
+      
+
       <div class="gass">
-        <div id="gass">
-          <svg xmlns="http://www.w3.org/2000/svg" width="200" height="100" viewBox="0 0 200 100">
-            <image href="assets/img/gass.svg" x="0" y="0" width="75" height="75">
-              <!-- Bouncing animation -->
-              <animate
-                attributeName="y"
-                values="35;30;35"
-                dur="1s"
-                keyTimes="0;0.5;1"
-                repeatCount="indefinite" />
-            </image>
-          </svg>
-        </div>
-        <p>Dette strømforbruket kan føre til utslipp av <span class="bold">drivhusgasser som karbondioksid, metan og lystgass.</span></p>
+        
+        <p>Drivhusgasser, som karbondioksid, metan og lystgass, forurenser planeten.</span></p>
       </div>
 
-      <div class="independent-text">
-        <p>Disse gassene fører til <span class="bold">klimaendringer.</span></p>
-      </div>
+      
 
-      <div class="bottom">
-        <div id="logo-inf">
-          <p><a href="https://www.ntnu.no/design/digital-barekraft/illustrasjoner">
-            https://www.ntnu.no/design/digital-barekraft/illustrasjoner</a></p>
-          <div id="ntnu-logo"><img src="assets/img/ntnu-logo.png" alt="ntnu logo"></div>
-        </div>
-      </div>
+      <div id="kloden"><img src="assets/img/klode.svg"></div>
+
+      
     </div>
   </main>
   <!-- <script src="scripts/main.js"></script> -->

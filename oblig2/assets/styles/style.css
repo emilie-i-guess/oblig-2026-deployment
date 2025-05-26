@@ -5,12 +5,12 @@
   font-optical-sizing: auto;
   font-weight: 600;
   font-style: normal;
-  font-size: 1.5vw;
+  font-size: 0.5vw;
 }
 
 .bold {
   font-weight: 700;
-  font-size: 1.75vw;
+  font-size: 0.75vw;
 }
 
 #poster-container {
@@ -24,8 +24,24 @@ h1 {
   font-family: "Barriecito", system-ui;
   font-weight: 700;
   font-style: normal;
-  font-size: 4vw;
-  margin-block-end: 0.5vw;
+  font-size: 1vw;
+  /*margin-block-end: 0.5vw;*/
+}
+
+p {
+  max-width: 15vw;
+  margin-inline-start: 10vw;
+}
+
+.header, .gass_lyn {
+  display: flex;
+  flex-direction: row;
+  align-items: baseline;
+  gap: 5vw;
+}
+
+.gass_lyn {
+  gap: 1vw;
 }
 
 #kloden {
@@ -58,38 +74,42 @@ h1 {
   grid-template-columns: repeat(2, 1fr);
 }
 
-.independent-text {
-  margin-block-start: 0.25vw;
-  margin-block-end: 0.25vw;
-}
-
+/*.independent-text {
+    margin-block-start: 0.25vw;
+    margin-block-end: 0.25vw;
+}*/
 #ntnu-logo img {
   max-width: 3.5vw;
 }
 
 #logo-inf p {
-  font-size: 1vw;
+  font-size: 0.25vw;
 }
 
 /*Media queries for adding more space between elements on larger screens, and for making the NTNU logo bigger.*/
+/*
 @media only screen and (min-width: 600px) and (max-width: 767px) {
-  .bottom {
-    margin-block-start: 8rem;
-  }
+    .bottom {
+        margin-block-start: 8rem;
+    }
 }
+
 @media only screen and (min-width: 768px) and (max-width: 1023px) {
-  .strøm, .gass {
-    margin-block-end: 5rem;
-  }
-  .bottom {
-    margin-block-start: 12rem;
-  }
-  #ntnu-logo img {
-    max-width: 5vw;
-  }
+    .strøm, .gass {
+        margin-block-end: 5rem;
+    }
+
+    .bottom {
+        margin-block-start: 12rem;
+    }
+
+    #ntnu-logo img {
+        max-width: 5vw;
+    }
 }
+
 @media only screen and (min-width: 1024px) {
-  .bottom {
-    margin-block-start: 300px;
-  }
-}/*# sourceMappingURL=style.css.map */
+    .bottom {
+        margin-block-start: 300px;
+    }
+} *//*# sourceMappingURL=style.css.map */
