@@ -1,1 +1,95 @@
+@charset "UTF-8";
+@import url("https://fonts.googleapis.com/css2?family=Barriecito&family=Quicksand:wght@300..700&display=swap");
+:root {
+  font-family: "Quicksand", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 600;
+  font-style: normal;
+  font-size: 1.5vw;
+}
 
+.bold {
+  font-weight: 700;
+  font-size: 1.75vw;
+}
+
+#poster-container {
+  background-image: linear-gradient(white, #FC4C4E);
+  text-align: center;
+  max-height: -moz-fit-content;
+  max-height: fit-content;
+}
+
+h1 {
+  font-family: "Barriecito", system-ui;
+  font-weight: 700;
+  font-style: normal;
+  font-size: 4vw;
+  margin-block-end: 0.5vw;
+}
+
+#kloden {
+  max-width: 30%;
+  margin: auto;
+  animation: kloden 8s linear infinite;
+}
+
+@keyframes kloden {
+  /* Slightly modified code from 
+  https://shihabiiuc.com/spinning-animation-css/#:~:text=The%20best%20way%20to%20create%20a%20spinning%20animation,simple%20and%20easy-to-build%20spinning%20box%20that%20rotates%20clockwise. */
+  0% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(90deg);
+  }
+  50% {
+    transform: rotate(180deg);
+  }
+  75% {
+    transform: rotate(270deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+.strøm, .gass, #logo-inf {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.independent-text {
+  margin-block-start: 0.25vw;
+  margin-block-end: 0.25vw;
+}
+
+#ntnu-logo img {
+  max-width: 3.5vw;
+}
+
+#logo-inf p {
+  font-size: 1vw;
+}
+
+/*Media queries for adding more space between elements on larger screens, and for making the NTNU logo bigger.*/
+@media only screen and (min-width: 600px) and (max-width: 767px) {
+  .bottom {
+    margin-block-start: 8rem;
+  }
+}
+@media only screen and (min-width: 768px) and (max-width: 1023px) {
+  .strøm, .gass {
+    margin-block-end: 5rem;
+  }
+  .bottom {
+    margin-block-start: 12rem;
+  }
+  #ntnu-logo img {
+    max-width: 5vw;
+  }
+}
+@media only screen and (min-width: 1024px) {
+  .bottom {
+    margin-block-start: 300px;
+  }
+}/*# sourceMappingURL=style.css.map */
