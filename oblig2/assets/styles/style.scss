@@ -130,6 +130,15 @@ tr {
     padding: 10px;
 }
 
+.blue-background {
+    background-image: url(../img/elvbak.svg);
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: bottom;
+    z-index: 2;
+    margin: 0;
+    padding: 0;
+}
 
 .top-half {
     max-height: 230px;
@@ -161,6 +170,9 @@ tr {
   min-height: 100vh;
   padding: 2rem;
   overflow: hidden;
+  background-image: url(../img/nedbak.svg);
+  background-repeat: no-repeat;
+  background-position: 100% 40%;
 }
 
 /* Kort-stil */
@@ -183,54 +195,81 @@ tr {
 } */
 
 /* Posisjoner */
-.card--1 {
+.hot-days_text {
   top: 30%;
   left: 20%;
 }
 
-.card--2 {
+.weather_text {
   top: 48%;
   left: 15%;
 }
 
-.card--3 {
+.food_text {
   top: 32%;
   right: 7%;
 }
 
-.card--4 {
+.money_text {
   top: 50%;
   right: 15%;
 }
 
-.card--5 {
+.nature_text {
     top: 25%;
     right: 25%;
 
 }
 
-.card--6 {
+.health_text {
     top: 40%;
     right: 7%;
 
 }
 
-.card--7 {
+.water_text {
     top: 40%;
     left: 2%;
 
 }
 
-.globe {
-    max-width: 30%;
-    position: absolute;
-    top: 30%;
-    left: 37%;
-    transform: translateX(-50%);
+.animated-cards img {
+    max-width: 50%;
+}
+
+.sky {
+    top: 47%;
+    left: 2%;
+}
+
+.sun {
+    top: 35%;
+    left: 15%;
+}
+
+.money {
+    top: 50%;
+    left: 40%;
+}
+
+.bubble {
+    top: 28%;
+    right: 15%;
+}
+
+.earth {
+    /*position: absolute;*/
+    top: 34%;
+    left: 43%;
+    /*transform: translateX(-50%);
     display: flex;
     flex-direction: column;
-    align-items: center;
+    align-items: center; */
     animation: kloden 8s linear infinite; 
+}
+
+.earth img {
+    max-width: 120%;
 }
 
 
@@ -253,4 +292,8 @@ tr {
         transform: rotate(360deg);
     }
 
+}
+
+.footer-img {
+    top: 30%;
 }
