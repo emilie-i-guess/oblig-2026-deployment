@@ -15,22 +15,24 @@
     <button id="toggle-button">Toggle Fullscreen</button>
     <div id="width-display" class="width-display"></div>
     <div id="poster-container" class="poster">
-      <!-- IDG1293 - Oblig 2 code -->
-      <div class="header">
-        <div id="left">
-          <h1>Webben og planeten vår</h1>
-          <p>Oppdag webbens skjulte innvirkning på planeten</p>
+      <div class="flex-top">
+        <div class="top">
+          <h1 class="main-title">Webben og <span class="highlight">planeten</span> vår</h1>
+          <p class="intro-text">Oppdag webbens skjulte innvirkning på planeten</p>
         </div>
-        <div id="right">
-          <p>Internett er helt supert, men det trenger strøm for å fungere</p>
+
+        <div class="floating-right">
+          <p>Internett er helt supert,<br>men det trenger strøm for å fungere.</p>
         </div>
       </div>
-      <div id="nettverk"><img src="assets/img/midbak1.svg" alt="nettverk"></div>
-
-      <div class="gass_lyn">
-        <p> Elektrisiteten som brukes av nettet kan føre til noe som kalles drivhusgasser</p>
-        <div id="gass">
-          <svg xmlns="http://www.w3.org/2000/svg" width="200" height="100" viewBox="0 0 200 100">
+      <div class="network">
+        <img src="assets/img/midbak1.svg" alt="Network" class="network-img">
+      </div>
+      <div class="floating-left">
+        <p class="general-text">Elektrisiteten som brukes av nettet<br>kan føre til noe som kalles drivhusgasser.</p>
+        <div class="floating-left-group">
+          <!--img src="assets/img/gass.svg" alt="gass" class="float-img small-bounce"-->
+          <svg xmlns="http://www.w3.org/2000/svg" width="130" height="100" viewBox="0 0 -10 70">
             <image href="assets/img/gass.svg" x="0" y="0" width="75" height="75">
               <!-- Bouncing animation -->
               <animate
@@ -41,45 +43,42 @@
                 repeatCount="indefinite" />
             </image>
           </svg>
+          <img src="assets/img/lyn.svg" alt="lightning bolt" class="float-img shake">
         </div>
-        <div id="lyn">
-          <svg xmlns="http://www.w3.org/2000/svg" width="75" height="75" viewBox="0 0 200 100">
-            <image href="assets/img/lyn.svg" x="0" y="0" width="100" height="100">
-              <animate
-                attributeName="x"
-                from="0"
-                to="20"
-                dur="1s"
-                begin="0s"
-                repeatCount="indefinite"/>
-              <animate
-                attributeName="y"
-                from="0"
-                to="20"
-                dur="1s"
-                begin="0s"
-                repeatCount="indefinite"/>
-            </image>
-          </svg>
-        </div>
+          <table class="info-table">
+            <tr>
+              <th>Ikke-fornybar energi</th>
+              <th>Fornybar energi</th>
+            </tr>
+            <tr>
+              <td>Olje</td>
+              <td>Solenergi</td>
+            </tr>
+            <tr>
+              <td>Kull</td>
+              <td>Vindkraft</td>
+            </tr>
+            <tr>
+              <td>Naturgass</td>
+              <td>Vannkraft</td>
+            </tr>
+            <tr>
+              <td> </td>
+              <td>Geotermisk energi</td>
+            </tr>
+          </table>
       </div>
 
-        
-      
-
-      <div class="gass">
-        
-        <p>Drivhusgasser, som karbondioksid, metan og lystgass, forurenser planeten.</span></p>
+      <div class="section center">
+        <img src="assets/img/klode.svg" alt="kloden" class="klode" />
       </div>
 
-      
+      <div id="foot">
+        <img src="assets/img/footer.svg" alt="NTNU footer" class="footer-img" />
+      </div>
 
-      <div id="kloden"><img src="assets/img/klode.svg"></div>
-
-      
     </div>
   </main>
-  <!-- <script src="scripts/main.js"></script> -->
 </body>
 
 </html>

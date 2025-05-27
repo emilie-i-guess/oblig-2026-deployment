@@ -5,46 +5,64 @@
   font-optical-sizing: auto;
   font-weight: 600;
   font-style: normal;
-  font-size: 0.5vw;
+  font-size: 0.75vw;
 }
 
 .bold {
   font-weight: 700;
-  font-size: 0.75vw;
+  font-size: 1vw;
 }
 
-#poster-container {
-  background-image: linear-gradient(white, #FC4C4E);
-  text-align: center;
-  max-height: -moz-fit-content;
-  max-height: fit-content;
-}
-
-h1 {
+/*#poster-container {
+    background-image: linear-gradient(white, #FC4C4E);
+    text-align: center;
+    max-height: fit-content;
+    margin: 0 3vw;
+}*/
+.main-title {
   font-family: "Barriecito", system-ui;
   font-weight: 700;
   font-style: normal;
   font-size: 1vw;
+  color: blue;
+  font-size: 2.2rem;
+  margin-bottom: 0.5rem;
   /*margin-block-end: 0.5vw;*/
 }
 
-p {
-  max-width: 15vw;
-  margin-inline-start: 10vw;
+.highlight {
+  color: #5DBB63;
 }
 
+/*p {
+    max-width: 15vw;
+    margin-inline-start: 10vw;
+}*/
+/*
 .header, .gass_lyn {
-  display: flex;
-  flex-direction: row;
-  align-items: baseline;
-  gap: 5vw;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
 }
 
 .gass_lyn {
-  gap: 1vw;
+    margin-block-start: 0%;
 }
 
-#kloden {
+.gass_lyn-svgs {
+    gap: 1vw;
+}
+
+img {
+    max-width: 20%;
+}
+
+#flamme img {
+    max-width: 10%;
+} */
+.klode {
   max-width: 30%;
   margin: auto;
   animation: kloden 8s linear infinite;
@@ -69,22 +87,28 @@ p {
     transform: rotate(360deg);
   }
 }
+/*
 .strøm, .gass, #logo-inf {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
 }
+
 
 /*.independent-text {
     margin-block-start: 0.25vw;
     margin-block-end: 0.25vw;
 }*/
+/*
 #ntnu-logo img {
-  max-width: 3.5vw;
+    max-width: 3.5vw;
 }
 
+
 #logo-inf p {
-  font-size: 0.25vw;
+    font-size: clamp(0.2vw, $smallSize, 0.5vw);
 }
+
+
 
 /*Media queries for adding more space between elements on larger screens, and for making the NTNU logo bigger.*/
 /*
@@ -112,4 +136,141 @@ p {
     .bottom {
         margin-block-start: 300px;
     }
+} */
+/*.poster-organic {
+  position: relative;
+  width: 100%;
+  padding: 2rem;
+  font-family: sans-serif;
+  line-height: 1.6;
+  text-align: center;
+} */
+.highlight {
+  color: #2b9348;
+}
+
+.intro-text {
+  font-size: 1rem;
+  /*margin-bottom: 1rem;*/
+  font-style: italic;
+}
+
+.section {
+  margin: 0.5rem 0;
+  max-width: 500px;
+}
+
+.flex-top {
+  display: flex;
+  flex-direction: row;
+  text-align: left;
+  max-width: 300px;
+}
+
+.floating-right {
+  text-align: right;
+  margin-right: 0;
+}
+
+.network {
+  margin: 0;
+  padding: 0;
+}
+
+.network-img {
+  max-height: 150px;
+  margin-left: 5vw;
+}
+
+.floating-left {
+  text-align: left;
+  margin-left: 0;
+  display: flex;
+  flex-direction: row;
+}
+
+.floating-left-group {
+  display: flex;
+  flex-direction: row;
+  gap: 0;
+}
+
+.general-text {
+  max-width: 15ch;
+}
+
+.info-table {
+  background-image: url(../img/flamme.svg);
+  background-repeat: no-repeat;
+  background-size: 40px;
+  background-position: 50px 20px;
+  font-size: 0.75rem;
+}
+
+.center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+.float-img {
+  max-width: 120px;
+  height: auto;
+  margin-bottom: 0.5rem;
+}
+
+.center-img {
+  max-width: 200px;
+  margin-top: 1rem;
+}
+
+.large {
+  max-width: 300px;
+}
+
+.footer-img {
+  margin-top: 1rem;
+  max-width: 100%;
+}
+
+.small-bounce {
+  animation: bounceY 2s ease-in-out infinite;
+}
+
+@keyframes bounceY {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+.shake {
+  max-width: 40px;
+}
+
+.shake:hover {
+  animation: shake 0.4s;
+}
+
+@keyframes shake {
+  0% {
+    transform: translate(0, 0);
+  }
+  25% {
+    transform: translate(2px, -2px);
+  }
+  50% {
+    transform: translate(-2px, 2px);
+  }
+  75% {
+    transform: translate(1px, -1px);
+  }
+  100% {
+    transform: translate(0, 0);
+  }
+}
+/*@media only screen and (max-width: 496px) {
+
 } *//*# sourceMappingURL=style.css.map */
