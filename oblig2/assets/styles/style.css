@@ -1,4 +1,3 @@
-@charset "UTF-8";
 @import url("https://fonts.googleapis.com/css2?family=Barriecito&family=Quicksand:wght@300..700&display=swap");
 :root {
   font-family: "Quicksand", sans-serif;
@@ -13,19 +12,13 @@
   font-size: 1vw;
 }
 
-/*#poster-container {
-    background-image: linear-gradient(white, #FC4C4E);
-    text-align: center;
-    max-height: fit-content;
-    margin: 0 3vw;
-}*/
 .main-title {
   font-family: "Barriecito", system-ui;
   font-weight: 700;
   font-style: normal;
   font-size: 1vw;
   color: blue;
-  font-size: 2.2rem;
+  font-size: 2rem;
   margin-bottom: 0.5rem;
   /*margin-block-end: 0.5vw;*/
 }
@@ -34,123 +27,12 @@
   color: #5DBB63;
 }
 
-/*p {
-    max-width: 15vw;
-    margin-inline-start: 10vw;
-}*/
-/*
-.header, .gass_lyn {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    gap: 1rem;
-    flex-wrap: wrap;
-}
-
-.gass_lyn {
-    margin-block-start: 0%;
-}
-
-.gass_lyn-svgs {
-    gap: 1vw;
-}
-
-img {
-    max-width: 20%;
-}
-
-#flamme img {
-    max-width: 10%;
-} */
-.klode {
-  max-width: 30%;
-  margin: auto;
-  animation: kloden 8s linear infinite;
-}
-
-@keyframes kloden {
-  /* Slightly modified code from 
-  https://shihabiiuc.com/spinning-animation-css/#:~:text=The%20best%20way%20to%20create%20a%20spinning%20animation,simple%20and%20easy-to-build%20spinning%20box%20that%20rotates%20clockwise. */
-  0% {
-    transform: rotate(0deg);
-  }
-  25% {
-    transform: rotate(90deg);
-  }
-  50% {
-    transform: rotate(180deg);
-  }
-  75% {
-    transform: rotate(270deg);
-  }
-  100% {
-    transform: rotate(360deg);
-  }
-}
-/*
-.strøm, .gass, #logo-inf {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-}
-
-
-/*.independent-text {
-    margin-block-start: 0.25vw;
-    margin-block-end: 0.25vw;
-}*/
-/*
-#ntnu-logo img {
-    max-width: 3.5vw;
-}
-
-
-#logo-inf p {
-    font-size: clamp(0.2vw, $smallSize, 0.5vw);
-}
-
-
-
-/*Media queries for adding more space between elements on larger screens, and for making the NTNU logo bigger.*/
-/*
-@media only screen and (min-width: 600px) and (max-width: 767px) {
-    .bottom {
-        margin-block-start: 8rem;
-    }
-}
-
-@media only screen and (min-width: 768px) and (max-width: 1023px) {
-    .strøm, .gass {
-        margin-block-end: 5rem;
-    }
-
-    .bottom {
-        margin-block-start: 12rem;
-    }
-
-    #ntnu-logo img {
-        max-width: 5vw;
-    }
-}
-
-@media only screen and (min-width: 1024px) {
-    .bottom {
-        margin-block-start: 300px;
-    }
-} */
-/*.poster-organic {
-  position: relative;
-  width: 100%;
-  padding: 2rem;
-  font-family: sans-serif;
-  line-height: 1.6;
-  text-align: center;
-} */
 .highlight {
   color: #2b9348;
 }
 
 .intro-text {
-  font-size: 1rem;
+  font-size: 0.8rem;
   /*margin-bottom: 1rem;*/
   font-style: italic;
 }
@@ -205,47 +87,29 @@ img {
   background-size: 40px;
   background-position: 50px 20px;
   font-size: 0.75rem;
+  font-style: italic;
 }
 
-.center {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-direction: column;
+.info-table:hover {
+  animation: zoom 2s ease-in;
 }
 
-.float-img {
-  max-width: 120px;
-  height: auto;
-  margin-bottom: 0.5rem;
-}
-
-.center-img {
-  max-width: 200px;
-  margin-top: 1rem;
-}
-
-.large {
-  max-width: 300px;
-}
-
-.footer-img {
-  margin-top: 1rem;
-  max-width: 100%;
-}
-
-.small-bounce {
-  animation: bounceY 2s ease-in-out infinite;
-}
-
-@keyframes bounceY {
-  0%, 100% {
-    transform: translateY(0);
+@keyframes zoom {
+  from {
+    background-size: 40px;
   }
-  50% {
-    transform: translateY(-10px);
+  to {
+    background-size: 60px;
   }
 }
+tr {
+  padding: 10px;
+}
+
+.top-half {
+  max-height: 230px;
+}
+
 .shake {
   max-width: 40px;
 }
@@ -273,4 +137,97 @@ img {
 }
 /*@media only screen and (max-width: 496px) {
 
-} *//*# sourceMappingURL=style.css.map */
+} */
+.infographic {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  padding: 2rem;
+  overflow: hidden;
+}
+
+/* Kort-stil */
+.card {
+  position: absolute;
+  width: 120px;
+  /*background: #fff;*/
+  /*border-radius: 1rem;*/
+  padding: 1rem;
+  /*box-shadow: 0 4px 10px rgba(0,0,0,0.1);*/
+  text-align: center;
+  z-index: 2;
+  font-size: 0.6rem;
+}
+
+/*.icon {
+  width: 60px;
+  height: 60px;
+  margin-bottom: 0.5rem;
+} */
+/* Posisjoner */
+.card--1 {
+  top: 30%;
+  left: 20%;
+}
+
+.card--2 {
+  top: 48%;
+  left: 15%;
+}
+
+.card--3 {
+  top: 32%;
+  right: 7%;
+}
+
+.card--4 {
+  top: 50%;
+  right: 15%;
+}
+
+.card--5 {
+  top: 25%;
+  right: 25%;
+}
+
+.card--6 {
+  top: 40%;
+  right: 7%;
+}
+
+.card--7 {
+  top: 40%;
+  left: 2%;
+}
+
+.globe {
+  max-width: 30%;
+  position: absolute;
+  top: 30%;
+  left: 37%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: kloden 8s linear infinite;
+}
+
+@keyframes kloden {
+  /* Slightly modified code from 
+  https://shihabiiuc.com/spinning-animation-css/#:~:text=The%20best%20way%20to%20create%20a%20spinning%20animation,simple%20and%20easy-to-build%20spinning%20box%20that%20rotates%20clockwise. */
+  0% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(90deg);
+  }
+  50% {
+    transform: rotate(180deg);
+  }
+  75% {
+    transform: rotate(270deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}/*# sourceMappingURL=style.css.map */
