@@ -1,0 +1,131 @@
+
+/* Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=IM+Fell+DW+Pica:ital@0;1&family=Limelight&display=swap');
+
+/* Colour variables */
+$background-color: white;
+$text-color: black;
+$review-color: #f9f9f9;
+$box-shadow: rgba(0, 0, 0, 0.1);
+
+/* Variable for fallback font + font-weight/style */
+$fallback-font: serif;
+$font-weight-number: 400;
+$default-font-style: normal;
+
+/* Variable for margin-top */
+$margin-top: 5vh;
+
+
+html, #prize__button {
+    font-family: "IM Fell DW Pica", $fallback-font;
+    font-weight: $font-weight-number;
+    font-style: $default-font-style;
+  }
+  
+
+.header, h1, .big, .feature__item h2, .about {
+  font-family: 'Limelight', $fallback-font;
+  font-weight: $font-weight-number;
+  font-style: $default-font-style;
+}
+
+/* Centering page content */
+* {
+    margin: auto;
+    text-align: center;
+}
+
+
+
+.header, .footer {
+    background-color: $background-color;
+    padding: 1rem;
+}
+
+.header__link {
+    color: $text-color;
+    padding: 0.5rem;
+    text-decoration: none;
+}
+
+
+.hero {
+    padding: 3rem;
+    &__text {
+        color: $text-color;
+        font-size: 2rem;
+        background-color: $background-color;
+        border-radius: 8px;
+        border: 2px solid black;
+        padding: 0.75rem;
+    }
+}
+
+
+#prize__button {
+    font-weight: bold;
+}
+
+button {
+    background-color: $background-color;
+    color: $text-color;
+    padding: 0.75rem;
+    margin: 1rem;
+    border-radius: 4px;  
+}
+
+button:hover {
+    background-color: #f9f9f9;
+}
+
+
+
+.feature__item {
+    background: $background-color;
+    padding: 3vw;
+    border-radius: 8px;
+    border: 2px solid black;
+    box-shadow: 0 4px 8px $box-shadow;
+}
+
+
+.reviews {
+    padding: 4vw;
+    background: $background-color;
+    text-align: center;
+}
+
+.review {
+    background: $review-color;
+    padding: 3vw;
+    margin-block-end: 3vw;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px $box-shadow;
+
+    & p {
+        font-size: 1.2rem;
+        color: $text-color;
+    }}
+
+
+.italic {
+    font-style: italic;
+}
+
+.big {
+    font-size: 1.75rem;
+
+}
+
+
+.prize__tag {
+    margin-block-start: $margin-top;
+}
+
+
+.features {
+    margin-block-start: $margin-top;
+    padding: 5vw 5vw;
+}
+

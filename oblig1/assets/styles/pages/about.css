@@ -1,0 +1,39 @@
+/* Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=IM+Fell+DW+Pica:ital@0;1&family=Limelight&display=swap');
+
+:root {
+    font-family: "IM Fell DW Pica", serif;
+    font-weight: 400;
+    font-style: normal;
+  }
+  
+
+h1, #the_end {
+  font-family: 'Limelight', serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+h1 {
+    margin-block-end: 4vh;
+}
+
+h2 {
+    margin-block-start: 1.5vh;
+}
+
+#the_end {
+    font-size: xx-large;
+    margin-block-start: 4vh;
+}
+
+
+/* Centering page content */
+* {
+    margin: auto;
+    text-align: center;
+}
+
+p {
+    width: 50%;
+}

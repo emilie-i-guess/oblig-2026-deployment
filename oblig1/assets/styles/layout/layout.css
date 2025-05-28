@@ -1,0 +1,19 @@
+/* MOSTLY FLEXBOX */
+.header__nav {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+.header__list {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.header__item {
+  display: inline-block;
+}
+
+.hero {
+  display: flex;
+  flex-direction: row;
+}/*# sourceMappingURL=layout.css.map */

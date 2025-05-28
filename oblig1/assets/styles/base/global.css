@@ -1,0 +1,104 @@
+/* Google Fonts */
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=IM+Fell+DW+Pica:ital@0;1&family=Limelight&display=swap");
+/* Colour variables */
+/* Variable for fallback font + font-weight/style */
+/* Variable for margin-top */
+html, #prize__button {
+  font-family: "IM Fell DW Pica", serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.header, h1, .big, .feature__item h2, .about {
+  font-family: "Limelight", serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+/* Centering page content */
+* {
+  margin: auto;
+  text-align: center;
+}
+
+.header, .footer {
+  background-color: white;
+  padding: 1rem;
+}
+
+.header__link {
+  color: black;
+  padding: 0.5rem;
+  text-decoration: none;
+}
+
+.hero {
+  padding: 3rem;
+}
+.hero__text {
+  color: black;
+  font-size: 2rem;
+  background-color: white;
+  border-radius: 8px;
+  border: 2px solid black;
+  padding: 0.75rem;
+}
+
+#prize__button {
+  font-weight: bold;
+}
+
+button {
+  background-color: white;
+  color: black;
+  padding: 0.75rem;
+  margin: 1rem;
+  border-radius: 4px;
+}
+
+button:hover {
+  background-color: #f9f9f9;
+}
+
+.feature__item {
+  background: white;
+  padding: 3vw;
+  border-radius: 8px;
+  border: 2px solid black;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.reviews {
+  padding: 4vw;
+  background: white;
+  text-align: center;
+}
+
+.review {
+  background: #f9f9f9;
+  padding: 3vw;
+  margin-block-end: 3vw;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+.review p {
+  font-size: 1.2rem;
+  color: black;
+}
+
+.italic {
+  font-style: italic;
+}
+
+.big {
+  font-size: 1.75rem;
+}
+
+.prize__tag {
+  margin-block-start: 5vh;
+}
+
+.features {
+  margin-block-start: 5vh;
+  padding: 5vw 5vw;
+}/*# sourceMappingURL=global.css.map */
