@@ -27,6 +27,74 @@ $smallSize: 0.25vw;
     font-size: clamp($defaultSize, $boldSize, 1vw);
 }
 
+#poster-container {
+  position: relative; 
+  /*overflow: hidden;*/
+  z-index: 1;
+}
+
+#poster-container > * {
+  padding: 0;
+}  
+
+.bg-svg {
+    position: absolute;
+    z-index: -2;
+    width: 100%;
+    height: auto;
+    /*max-height: none;*/
+    object-fit: contain;
+    pointer-events: none;
+    padding: 0;
+  }
+
+.top {
+  position: absolute;
+  top: -25%;
+  left: 0;
+  z-index: 1;
+  width: 120%;
+}
+
+.new-blue {
+  position: absolute;
+  top: -35%;
+  left: -8.25%;
+  width: 150%;
+}
+
+.elvbak {
+  position: absolute;
+    top: 72%;
+    left: 0;
+  }
+
+.midbak1 {
+    position: absolute;
+    top: 30%;
+    z-index: 1;
+    width: 100%;
+  }
+
+  /*.midbak2 {
+    top: 50%;
+    left: 5%;
+    width: 90%;
+  }*/
+
+.nedbak {
+    position: absolute;
+    top: 159%;
+    left: 0;
+    z-index: -1;
+  }
+
+.footer {
+  position: absolute;
+  bottom: -190%;
+  left: 0;
+}
+
 
 .main-title {
     font-family: "Barriecito", system-ui;
@@ -69,6 +137,7 @@ $smallSize: 0.25vw;
     flex-direction: row;
     text-align: left;
     max-width: 300px;
+    z-index: 1;
 }
 
 .floating-right {
@@ -92,6 +161,8 @@ $smallSize: 0.25vw;
   margin-left: 0;
   display: flex;
   flex-direction: row;
+  position:absolute;
+  top: 37%;
 }
 
 .floating-left-group {
@@ -130,7 +201,7 @@ tr {
     padding: 10px;
 }
 
-.blue-background {
+/*.blue-background {
     background-image: url(../img/elvbak.svg);
     background-repeat: no-repeat;
     background-size: cover;
@@ -138,7 +209,7 @@ tr {
     z-index: 2;
     margin: 0;
     padding: 0;
-}
+} */
 
 .top-half {
     max-height: 230px;
@@ -170,9 +241,9 @@ tr {
   min-height: 100vh;
   padding: 2rem;
   overflow: hidden;
-  background-image: url(../img/nedbak.svg);
+  /*background-image: url(../img/nedbak.svg);
   background-repeat: no-repeat;
-  background-position: 100% 40%;
+  background-position: 100% 40%;*/
 }
 
 /* Kort-stil */
@@ -194,9 +265,8 @@ tr {
   margin-bottom: 0.5rem;
 } */
 
-/* Posisjoner */
 .hot-days_text {
-  top: 30%;
+  top: 55%;
   left: 20%;
 }
 
@@ -297,3 +367,4 @@ tr {
 .footer-img {
     top: 30%;
 }
+
