@@ -1,5 +1,19 @@
 gsap.registerPlugin(ScrollTrigger); //tell GSAP we want to use scrollTrigger plugin
 
+// Intro story fade-in
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("show");
+    }
+  });
+}, {
+  threshold: 0.3
+});
+
+document.querySelectorAll('.story__content').forEach(el => observer.observe(el));
+
+
 /* SCENE2 (not timeline related) */
 gsap.from(".scene1__text", { //target, animate from -> to its original position
   y: "-100vh",  //start above viewport
@@ -323,19 +337,17 @@ let tl4 = gsap.timeline({
  });
 
 // The final words
-const observer = new IntersectionObserver((entries) => {
+const observer2 = new IntersectionObserver((entries) => {
   entries.forEach(entry => {
     if (entry.isIntersecting) {
       entry.target.classList.add("show");
-    //} else {
-    //  entry.target.classList.remove("show");
     }
   });
 }, {
   threshold: 0.3
 });
 
-document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+document.querySelectorAll('.outro-fade-in').forEach(el => observer.observe(el));
 
 // Show arrow when user has scrolled
 window.addEventListener('scroll', () => {
