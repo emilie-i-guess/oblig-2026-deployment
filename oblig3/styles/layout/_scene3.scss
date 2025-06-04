@@ -24,20 +24,86 @@
     width: 100%;
     z-index: 1;
 }
-#scene3__svg {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    height: auto;
+#scene3 {
+    &__svg, &__trash-svg {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: auto;
+    }
+
+    &__plasticbag1, &__cup, &__plasticbag2, &__plasticbag3, &__bottle1, &__bottle2 {
+        animation: float 3s infinite ease-in-out;
+    }
+
+    &__plasticbag3 {
+        position: absolute;
+        top: 10%;
+    }
 }
-#depth3__trash {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    animation-duration: 7s; //slows down animation
+
+
+
+// Duplicating trash
+#depth3__trash__1,
+#depth3__trash__2,
+#depth3__trash__3,
+#depth3__trash__4,
+#depth3__trash__5,
+#depth3__trash__6,
+#depth3__trash__7 {
+  position: absolute;
+  width: 100%;
+  animation: float 6s ease-in-out infinite;
 }
+
+#depth3__trash__1 {
+  top: 10%;
+  left: 5%;
+  opacity: 0.5;
+}
+
+#depth3__trash__2 {
+  top: 25%;
+  left: 60%;
+  opacity: 0.5;
+}
+
+#depth3__trash__3 {
+  top: 5%;
+  left: 35%;
+}
+
+#depth3__trash__4 {
+  top: 40%;
+  right: 10%;
+  
+}
+
+#depth3__trash__5 {
+  top: 30%;
+  right: 45%;
+  opacity: 0.5;
+}
+
+#depth3__trash__6 {
+  top: 65%;
+  left: 30%;
+}
+
+#depth3__trash__7 {
+  top: 25%;
+  left: 15%;
+}
+
+#tire {
+    position: absolute;
+    top: 85%;
+    right: 14%;
+    z-index: 0;
+}
+
 #depth3__fish {
     position: absolute;
     bottom: 0;
