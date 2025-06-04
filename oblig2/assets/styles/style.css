@@ -12,9 +12,12 @@
   font-size: 1vw;
 }
 
+h2 {
+  font-size: 0.5vw;
+}
+
 #poster-container {
   position: relative;
-  /*overflow: hidden;*/
   z-index: 1;
 }
 
@@ -27,7 +30,6 @@
   z-index: -2;
   width: 100%;
   height: auto;
-  /*max-height: none;*/
   -o-object-fit: contain;
      object-fit: contain;
   pointer-events: none;
@@ -84,7 +86,6 @@
   font-size: 2rem;
   margin-bottom: 0.5rem;
   z-index: 2;
-  /*margin-block-end: 0.5vw;*/
 }
 
 .highlight {
@@ -93,7 +94,6 @@
 
 .intro-text {
   font-size: 0.8rem;
-  /*margin-bottom: 1rem;*/
   font-style: italic;
 }
 
@@ -120,11 +120,6 @@
 .network {
   margin: 0;
   padding: 0;
-}
-
-.network-img {
-  max-height: 150px;
-  margin-left: 5vw;
 }
 
 .floating-left {
@@ -156,15 +151,9 @@
   max-height: 70%;
   position: absolute;
   top: 20%;
-  left: 130%;
-}
-
-th, td {
-  padding: 5%;
-}
-
-tr {
-  padding: 0%;
+  left: 125%;
+  display: flex;
+  flex-direction: row;
 }
 
 .info-table:hover {
@@ -179,26 +168,11 @@ tr {
     background-size: 60px;
   }
 }
-tr {
-  padding: 10px;
-}
-
-/*.blue-background {
-    background-image: url(../img/elvbak.svg);
-    background-repeat: no-repeat;
-    background-size: cover;
-    background-position: bottom;
-    z-index: 2;
-    margin: 0;
-    padding: 0;
-} */
-/*.top-half {
-    max-height: 230px;
-}*/
 .shake {
   max-width: 40px;
 }
 
+/*Animation for the lightning bolt*/
 .shake:hover {
   animation: shake 0.4s;
 }
@@ -220,9 +194,6 @@ tr {
     transform: translate(0, 0);
   }
 }
-/*@media only screen and (max-width: 496px) {
-
-} */
 .infographic {
   width: 100%;
   min-height: 100vh;
@@ -230,19 +201,13 @@ tr {
   overflow: hidden;
   -o-object-fit: contain;
      object-fit: contain;
-  /*background-image: url(../img/nedbak.svg);
-  background-repeat: no-repeat;
-  background-position: 100% 40%;*/
 }
 
-/* Kort-stil */
+/* Cards with info and SVGs */
 .card {
   position: absolute;
   width: 20%;
-  /*background: #fff;*/
-  /*border-radius: 1rem;*/
   padding: 1rem;
-  /*box-shadow: 0 4px 10px rgba(0,0,0,0.1);*/
   text-align: center;
   z-index: 2;
   font-size: 0.6rem;
@@ -251,15 +216,9 @@ tr {
      object-fit: contain;
 }
 
-/*.icon {
-  width: 60px;
-  height: 60px;
-  margin-bottom: 0.5rem;
-} */
 .hot-days_text {
   top: 65%;
   left: 30%;
-  /*transform: translate(-50%, -50%);*/
 }
 
 .weather_text {
@@ -274,7 +233,7 @@ tr {
 
 .money_text {
   top: 87%;
-  right: 15%;
+  right: 20%;
 }
 
 .nature_text {
@@ -317,13 +276,8 @@ tr {
 }
 
 .earth {
-  /*position: sticky;*/
   top: 70%;
   left: 45%;
-  /*transform: translateX(-50%);
-  /*display: flex;
-  flex-direction: column;
-  align-items: center; */
   animation: kloden 8s linear infinite;
 }
 
@@ -349,110 +303,4 @@ tr {
   100% {
     transform: rotate(360deg);
   }
-}
-/*
-.card {
-  position: absolute;
-  width: 18%;
-  padding: 0.8rem;
-  text-align: center;
-  z-index: 2;
-  font-size: 0.6rem;
-  aspect-ratio: 1 / 1;
-  object-fit: contain;
-  transform: translate(-50%, -50%);
-}
-
-.hot-days_text {
-  top: 55%;
-  left: 30%;
-}
-
-.weather_text {
-  top: 75%;
-  left: 20%;
-}
-
-.food_text {
-  top: 55%;
-  left: 88%;
-}
-
-.money_text {
-  top: 75%;
-  left: 85%;
-}
-
-.nature_text {
-  top: 48%;
-  left: 75%;
-}
-
-.health_text {
-  top: 65%;
-  left: 93%;
-}
-
-.water_text {
-  top: 63%;
-  left: 2%;
-}
-
-.animated-cards img {
-  max-width: 50%;
-}
-
-.sky {
-  top: 75%;
-  left: 2%;
-  transform: translate(-50%, -50%);
-}
-
-.sun {
-  top: 60%;
-  left: 18%;
-  transform: translate(-50%, -50%);
-}
-
-.money {
-  top: 50%;
-  left: 40%;
-  transform: translate(-50%, -50%);
-}
-
-.bubble {
-  top: 55%;
-  left: 80%;
-  transform: translate(-50%, -50%);
-}
-
-.earth {
-  position: sticky;
-  top: 60%;
-  left: 43%;
-  transform: translateX(-50%);
-  animation: kloden 8s linear infinite;
-}
-
-.earth img {
-  max-width: 120%;
-}*/
-/*@media (min-width: 1375px) {
-  .earth {
-    top: 200%;
-  }
-} */
-/*
-  .card {
-    width: 16%;
-    font-size: 0.7rem;
-  }
-
-  .animated-cards img {
-    max-width: 40%;
-  }
-
-  .earth img {
-    max-width: 100%;
-  }
-} *//*# sourceMappingURL=style.css.map */
+}/*# sourceMappingURL=style.css.map */
