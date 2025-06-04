@@ -133,11 +133,6 @@ h2 {
   right: 10%;
 }
 
-.network {
-    margin: 0;
-    padding: 0;
-    
-}
 
 .floating-left {
   text-align: left;
@@ -214,17 +209,18 @@ h2 {
   object-fit: contain;
 }
 
-  /* Cards with info and SVGs */
-  .card {
-    position: absolute;
-    width: 20%;
-    padding: 1rem;
-    text-align: center; 
-    z-index: 2;
-    font-size: 0.6rem;
-    aspect-ratio: 3 / 4;
-    object-fit: contain;
-  }
+/* Cards with info and SVGs */
+.card {
+  position: absolute;
+  width: 20%;
+  padding: 1rem;
+  text-align: center; 
+  z-index: 2;
+  font-size: 0.6rem;
+  aspect-ratio: 3 / 4;
+  object-fit: contain;
+  font-style: italic;
+}
 
 .hot-days_text {
   top: 65%;

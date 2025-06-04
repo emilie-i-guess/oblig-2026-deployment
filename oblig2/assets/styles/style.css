@@ -117,11 +117,6 @@ h2 {
   right: 10%;
 }
 
-.network {
-  margin: 0;
-  padding: 0;
-}
-
 .floating-left {
   text-align: left;
   margin-left: 5%;
@@ -214,6 +209,7 @@ h2 {
   aspect-ratio: 3/4;
   -o-object-fit: contain;
      object-fit: contain;
+  font-style: italic;
 }
 
 .hot-days_text {
