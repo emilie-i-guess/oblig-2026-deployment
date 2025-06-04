@@ -1,0 +1,260 @@
+@import url('https://fonts.googleapis.com/css2?family=Barriecito&family=Quicksand:wght@300..700&display=swap');
+
+// VARIABLES
+
+$font-weight-default: 600;
+$font-weight-bold: 700;
+$font-style-default: normal;
+
+$font-size-small: clamp(0.25rem, 0.5vw, 0.75rem);
+$font-size-base: clamp(0.15rem, 0.5rem, 1.5rem);
+$font-size-large: clamp(0.25rem, 1vw, 1rem);
+$font-size-h1: clamp(2rem, 2.75rem, 3.5rem);
+
+$card-width: 20%;
+$card-font-size: clamp(0.5rem, 1rem, 3rem);
+
+
+// GLOBAL STYLES
+
+:root {
+  font-family: "Quicksand", sans-serif;
+  font-optical-sizing: auto;
+  font-style: $font-style-default;
+  font-size: $font-size-base;
+}
+
+.bold {
+  font-weight: $font-weight-bold;
+  font-size: $font-size-large;
+}
+
+h2 {
+  font-size: clamp(0.7rem, 1.2rem, 3.5rem);
+}
+
+#poster-container {
+  position: relative;
+  z-index: 1;
+
+  > * {
+    padding: 0;
+  }
+}
+
+// Scalable background
+.bg-svg {
+  position: absolute;
+  z-index: -2;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  pointer-events: none;
+  padding: 0;
+}
+
+.top {
+  position: absolute;
+  top: -25%;
+  left: 0;
+  z-index: 1;
+  width: 120%;
+}
+
+.new-blue {
+  position: absolute;
+  top: -35%;
+  left: -8.25%;
+  width: 150%;
+}
+
+.elvbak {
+  position: absolute;
+  top: 72%;
+  left: 0;
+}
+
+.midbak1 {
+  position: absolute;
+  top: 30%;
+  z-index: 1;
+  width: 100%;
+}
+
+.nedbak {
+  position: absolute;
+  top: 159%;
+  left: 0;
+  z-index: -1;
+}
+
+.footer {
+  position: absolute;
+  bottom: -190%;
+  left: 0;
+}
+
+
+// TYPOGRAPHY
+
+.main-title {
+  font-family: "Barriecito", system-ui;
+  font-weight: $font-weight-bold;
+  font-style: $font-style-default;
+  font-size: $font-size-h1;
+  color: blue;
+  margin-bottom: 0.5rem;
+  z-index: 2;
+}
+
+.highlight {
+  color: #2b9348;
+}
+
+.intro-text {
+  font-size: $card-font-size;
+  font-style: italic;
+}
+
+.section {
+  margin: 0.5rem 0;
+  max-width: 500px;
+}
+
+// CONTENT FLOW
+
+.top-half {
+  display: flex;
+  flex-direction: row;
+  text-align: left;
+  max-width: 300px;
+  z-index: 2;
+  gap: 35%;
+  margin: 2%;
+}
+
+.floating-right {
+  text-align: right;
+  right: 10%;
+}
+
+.floating-left {
+  text-align: left;
+  margin-left: 3%;
+  display: flex;
+  flex-direction: row;
+  position: absolute;
+  top: 40%;
+}
+
+.floating-left-group {
+  display: flex;
+  flex-direction: row;
+  gap: 0;
+}
+
+.general-text {
+  max-width: 15ch;
+}
+
+.info-table {
+  background-image: url(../img/flamme.svg);
+  background-repeat: no-repeat;
+  background-size: 40px;
+  background-position: 50px 20px;
+  font-size: $font-size-small;
+  font-style: italic;
+  max-height: 70%;
+  position: absolute;
+  top: 20%;
+  left: 125%;
+  display: flex;
+  flex-direction: row;
+
+  &:hover {
+    animation: zoom 2s ease-in;
+  }
+}
+
+@keyframes zoom {
+  from {
+    background-size: 40px;
+  }
+  to {
+    background-size: 60px;
+  }
+}
+
+.shake {
+  max-width: 40px;
+
+  &:hover {
+    animation: shake 0.4s;
+  }
+}
+
+@keyframes shake {
+  0% { transform: translate(0, 0); }
+  25% { transform: translate(2px, -2px); }
+  50% { transform: translate(-2px, 2px); }
+  75% { transform: translate(1px, -1px); }
+  100% { transform: translate(0, 0); }
+}
+
+
+// Infographic/ card section
+
+.infographic {
+  width: 100%;
+  min-height: 100vh;
+  padding: 2rem;
+  overflow: hidden;
+  object-fit: contain;
+}
+
+.card {
+  position: absolute;
+  width: $card-width;
+  padding: 1rem;
+  text-align: center;
+  z-index: 2;
+  font-size: $card-font-size;
+  aspect-ratio: 3 / 4;
+  object-fit: contain;
+  font-style: italic;
+}
+
+.hot-days_text { top: 63%; left: 30%; }
+.weather_text { top: 85%; left: 20%; }
+.food_text { top: 61%; right: 4%; }
+.money_text { top: 85%; right: 20%; }
+.nature_text { top: 58%; right: 25%; }
+.health_text { top: 74%; right: 4%; }
+.water_text { top: 71%; left: 2%; }
+
+.animated-cards img {
+  max-width: 50%;
+}
+
+.sky { top: 85%; left: 2%; }
+.sun { top: 75%; left: 23%; }
+.money { top: 80%; left: 40%; }
+.bubble { top: 69%; right: 20%; }
+
+.earth {
+  top: 70%;
+  left: 45%;
+  animation: kloden 8s linear infinite;
+
+  img {
+    max-width: 120%;
+  }
+}
+
+@keyframes kloden {
+  0% { transform: rotate(0deg); }
+  25% { transform: rotate(90deg); }
+  50% { transform: rotate(180deg); }
+  75% { transform: rotate(270deg); }
+  100% { transform: rotate(360deg); }
+}

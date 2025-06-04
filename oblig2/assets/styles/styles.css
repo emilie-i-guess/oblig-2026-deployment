@@ -2,30 +2,28 @@
 :root {
   font-family: "Quicksand", sans-serif;
   font-optical-sizing: auto;
-  font-weight: 600;
   font-style: normal;
-  font-size: 0.75vw;
+  font-size: 0.5rem;
 }
 
 .bold {
   font-weight: 700;
-  font-size: 1vw;
+  font-size: clamp(0.25rem, 1vw, 1rem);
 }
 
 h2 {
-  font-size: 0.5vw;
+  font-size: 1.2rem;
 }
 
 #poster-container {
   position: relative;
   z-index: 1;
 }
-
-#poster-container > * { /*No padding on background*/
+#poster-container > * {
   padding: 0;
 }
 
-.bg-svg { /* SCALABLE BACKGROUND ELEMENTS*/
+.bg-svg {
   position: absolute;
   z-index: -2;
   width: 100%;
@@ -81,9 +79,8 @@ h2 {
   font-family: "Barriecito", system-ui;
   font-weight: 700;
   font-style: normal;
-  font-size: 1vw;
+  font-size: 2.75rem;
   color: blue;
-  font-size: 2rem;
   margin-bottom: 0.5rem;
   z-index: 2;
 }
@@ -93,7 +90,7 @@ h2 {
 }
 
 .intro-text {
-  font-size: 0.8rem;
+  font-size: 1rem;
   font-style: italic;
 }
 
@@ -119,7 +116,7 @@ h2 {
 
 .floating-left {
   text-align: left;
-  margin-left: 5%;
+  margin-left: 3%;
   display: flex;
   flex-direction: row;
   position: absolute;
@@ -141,7 +138,7 @@ h2 {
   background-repeat: no-repeat;
   background-size: 40px;
   background-position: 50px 20px;
-  font-size: 0.75rem;
+  font-size: clamp(0.25rem, 0.5vw, 0.75rem);
   font-style: italic;
   max-height: 70%;
   position: absolute;
@@ -150,7 +147,6 @@ h2 {
   display: flex;
   flex-direction: row;
 }
-
 .info-table:hover {
   animation: zoom 2s ease-in;
 }
@@ -166,8 +162,6 @@ h2 {
 .shake {
   max-width: 40px;
 }
-
-/*Animation for the lightning bolt*/
 .shake:hover {
   animation: shake 0.4s;
 }
@@ -198,14 +192,13 @@ h2 {
      object-fit: contain;
 }
 
-/* Cards with info and SVGs */
 .card {
   position: absolute;
   width: 20%;
   padding: 1rem;
   text-align: center;
   z-index: 2;
-  font-size: 0.6rem;
+  font-size: 1rem;
   aspect-ratio: 3/4;
   -o-object-fit: contain;
      object-fit: contain;
@@ -213,37 +206,37 @@ h2 {
 }
 
 .hot-days_text {
-  top: 65%;
+  top: 63%;
   left: 30%;
 }
 
 .weather_text {
-  top: 87%;
+  top: 85%;
   left: 20%;
 }
 
 .food_text {
-  top: 65%;
+  top: 61%;
   right: 4%;
 }
 
 .money_text {
-  top: 87%;
+  top: 85%;
   right: 20%;
 }
 
 .nature_text {
-  top: 60%;
+  top: 58%;
   right: 25%;
 }
 
 .health_text {
-  top: 78%;
-  right: 5%;
+  top: 74%;
+  right: 4%;
 }
 
 .water_text {
-  top: 77%;
+  top: 71%;
   left: 2%;
 }
 
@@ -276,14 +269,11 @@ h2 {
   left: 45%;
   animation: kloden 8s linear infinite;
 }
-
 .earth img {
   max-width: 120%;
 }
 
 @keyframes kloden {
-  /* Slightly modified code from 
-  https://shihabiiuc.com/spinning-animation-css/#:~:text=The%20best%20way%20to%20create%20a%20spinning%20animation,simple%20and%20easy-to-build%20spinning%20box%20that%20rotates%20clockwise. */
   0% {
     transform: rotate(0deg);
   }
@@ -299,4 +289,4 @@ h2 {
   100% {
     transform: rotate(360deg);
   }
-}/*# sourceMappingURL=style.css.map */
+}/*# sourceMappingURL=styles.css.map */
