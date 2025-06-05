@@ -1,7 +1,5 @@
 /* Google Fonts */
 @import url("https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=IM+Fell+DW+Pica:ital@0;1&family=Limelight&display=swap");
-/* Google Fonts */
-@import url("https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=IM+Fell+DW+Pica:ital@0;1&family=Limelight&display=swap");
 /* Colour variables */
 /* Variable for fallback font + font-weight/style */
 /* Variable for margin-top */
@@ -11,21 +9,20 @@ html, #prize__button {
   font-style: normal;
 }
 
-.header, h1, .big, .feature__item h2, .about {
+.header, h1, .big, .feature__item h2, .about, #the_end {
   font-family: "Limelight", serif;
   font-weight: 400;
   font-style: normal;
 }
 
-/* Centering page content */
-* {
-  margin: auto;
-  text-align: center;
-}
-
 .header, .footer {
   background-color: white;
   padding: 1rem;
+  position: sticky;
+  max-width: 100%;
+  top: 0;
+  left: 0;
+  z-index: 1;
 }
 
 .header__nav {
@@ -47,16 +44,34 @@ html, #prize__button {
   text-decoration: none;
 }
 
-.hero {
-  padding: 3rem;
+.features {
+  margin-block-start: 5vh;
+  padding: 5vw 5vw;
 }
-.hero__text {
-  color: black;
-  font-size: 2rem;
-  background-color: white;
+
+.feature__item {
+  background: white;
+  padding: 3vw;
   border-radius: 8px;
   border: 2px solid black;
-  padding: 0.75rem;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.prize__tag {
+  margin-block-start: 5vh;
+}
+
+/* Centering page content */
+* {
+  margin: auto;
+  text-align: center;
+}
+
+.features {
+  background-image: url(../img/dance.jpeg);
+  background-position: top;
+  min-block-size: 50vh;
+  margin: 3%;
 }
 
 #prize__button {
@@ -73,14 +88,6 @@ button {
 
 button:hover {
   background-color: #f9f9f9;
-}
-
-.feature__item {
-  background: white;
-  padding: 3vw;
-  border-radius: 8px;
-  border: 2px solid black;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
 }
 
 .reviews {
@@ -101,52 +108,6 @@ button:hover {
   color: black;
 }
 
-.italic {
-  font-style: italic;
-}
-
-.big {
-  font-size: 1.75rem;
-}
-
-.prize__tag {
-  margin-block-start: 5vh;
-}
-
-.features {
-  margin-block-start: 5vh;
-  padding: 5vw 5vw;
-}
-
-/* Centering page content */
-* {
-  margin: auto;
-  text-align: center;
-}
-
-.header, .footer {
-  position: sticky;
-  max-width: 100%;
-  top: 0;
-  left: 0;
-  z-index: 1;
-}
-
-.hero {
-  background-image: url(../img/gramophone-repeat.jpeg);
-  background-size: contain;
-  background-repeat: no-repeat;
-  background-position: center;
-  min-block-size: 80vh;
-}
-
-.features {
-  background-image: url(../img/dance.jpeg);
-  background-position: top;
-  min-block-size: 50vh;
-  margin: 3%;
-}
-
 .features {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -156,18 +117,20 @@ button:hover {
 .hero {
   display: flex;
   flex-direction: row;
+  padding: 3rem;
+  background-image: url(../img/gramophone-repeat.jpeg);
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  min-block-size: 80vh;
 }
-
-:root {
-  font-family: "IM Fell DW Pica", serif;
-  font-weight: 400;
-  font-style: normal;
-}
-
-h1, #the_end {
-  font-family: "Limelight", serif;
-  font-weight: 400;
-  font-style: normal;
+.hero__text {
+  color: black;
+  font-size: 2rem;
+  background-color: white;
+  border-radius: 8px;
+  border: 2px solid black;
+  padding: 0.75rem;
 }
 
 h1 {
@@ -179,10 +142,18 @@ h2 {
 }
 
 #the_end {
-  font-size: xx-large;
+  font-size: 3rem;
   margin-block-start: 4vh;
 }
 
 p {
   width: 50%;
+}
+
+.italic {
+  font-style: italic;
+}
+
+.big {
+  font-size: 1.75rem;
 }/*# sourceMappingURL=main.css.map */
