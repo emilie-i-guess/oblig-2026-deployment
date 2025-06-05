@@ -28,6 +28,19 @@ html, #prize__button {
   padding: 1rem;
 }
 
+.header__nav {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+.header__list {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.header__item {
+  display: inline-block;
+}
 .header__link {
   color: black;
   padding: 0.5rem;
@@ -105,6 +118,12 @@ button:hover {
   padding: 5vw 5vw;
 }
 
+/* Centering page content */
+* {
+  margin: auto;
+  text-align: center;
+}
+
 .header, .footer {
   position: sticky;
   max-width: 100%;
@@ -132,21 +151,6 @@ button:hover {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 3vw;
-}
-
-/* MOSTLY FLEXBOX */
-.header__nav {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-}
-.header__list {
-  display: flex;
-  gap: 1rem;
-  flex-wrap: wrap;
-}
-.header__item {
-  display: inline-block;
 }
 
 .hero {
@@ -177,12 +181,6 @@ h2 {
 #the_end {
   font-size: xx-large;
   margin-block-start: 4vh;
-}
-
-/* Centering page content */
-* {
-  margin: auto;
-  text-align: center;
 }
 
 p {

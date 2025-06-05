@@ -30,55 +30,49 @@ html, #prize__button {
   font-style: $default-font-style;
 }
 
-/* Centering page content */
-* {
-    margin: auto;
-    text-align: center;
-}
-
-
 
 .header, .footer {
-    background-color: $background-color;
+    background-color: white;
     padding: 1rem;
+    position: sticky;
+    max-width: 100%;
+    top: 0;
+    left: 0;
+    z-index: 1;
 }
 
-.header__link {
-    color: $text-color;
-    padding: 0.5rem;
-    text-decoration: none;
-}
+
+.header {
+    &__nav {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+    }
 
 
-.hero {
-    padding: 3rem;
-    &__text {
+    &__list {
+        display: flex;
+        gap: 1rem;
+        flex-wrap: wrap;
+    }
+
+    &__item {
+        display: inline-block;
+    }
+
+    &__link {
         color: $text-color;
-        font-size: 2rem;
-        background-color: $background-color;
-        border-radius: 8px;
-        border: 2px solid black;
-        padding: 0.75rem;
+        padding: 0.5rem;
+        text-decoration: none;
+
     }
 }
 
 
-#prize__button {
-    font-weight: bold;
+.features {
+    margin-block-start: $margin-top;
+    padding: 5vw 5vw;
 }
-
-button {
-    background-color: $background-color;
-    color: $text-color;
-    padding: 0.75rem;
-    margin: 1rem;
-    border-radius: 4px;  
-}
-
-button:hover {
-    background-color: #f9f9f9;
-}
-
 
 
 .feature__item {
@@ -90,42 +84,10 @@ button:hover {
 }
 
 
-.reviews {
-    padding: 4vw;
-    background: $background-color;
-    text-align: center;
-}
-
-.review {
-    background: $review-color;
-    padding: 3vw;
-    margin-block-end: 3vw;
-    border-radius: 8px;
-    box-shadow: 0 4px 8px $box-shadow;
-
-    & p {
-        font-size: 1.2rem;
-        color: $text-color;
-    }}
-
-
-.italic {
-    font-style: italic;
-}
-
-.big {
-    font-size: 1.75rem;
-
-}
-
-
 .prize__tag {
     margin-block-start: $margin-top;
 }
 
 
-.features {
-    margin-block-start: $margin-top;
-    padding: 5vw 5vw;
-}
+
 

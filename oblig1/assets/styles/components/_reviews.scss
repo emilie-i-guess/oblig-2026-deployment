@@ -1,0 +1,18 @@
+
+.reviews {
+    padding: 4vw;
+    background: $background-color;
+    text-align: center;
+}
+
+.review {
+    background: $review-color;
+    padding: 3vw;
+    margin-block-end: 3vw;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px $box-shadow;
+
+    & p {
+        font-size: 1.2rem;
+        color: $text-color;
+    }}

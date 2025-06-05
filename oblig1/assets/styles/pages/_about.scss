@@ -10,8 +10,8 @@
 
 h1, #the_end {
   font-family: 'Limelight', serif;
-  font-weight: 400;
-  font-style: normal;
+  /*font-weight: 400;
+  font-style: normal;*/
 }
 
 h1 {
@@ -27,12 +27,6 @@ h2 {
     margin-block-start: 4vh;
 }
 
-
-/* Centering page content */
-* {
-    margin: auto;
-    text-align: center;
-}
 
 p {
     width: 50%;
