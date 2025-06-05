@@ -444,7 +444,14 @@ body {
   background: linear-gradient(to bottom, #003344, #000a13);
 }
 
-#depth__bubble {
+#depth__bubble1,
+#depth__bubble2,
+#depth__bubble3,
+#depth__bubble4,
+#depth__bubble5,
+#depth__bubble6,
+#depth__bubble7,
+#depth__bubble8 {
   width: 100%;
   height: auto;
 }
