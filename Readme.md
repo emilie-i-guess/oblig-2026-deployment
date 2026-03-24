@@ -1,1 +1,0 @@
-You can find the description of this assignment in the [DESCRIPTION_OBLIG_2026.md](./DESCRIPTION_OBLIG_2026.md) file.
