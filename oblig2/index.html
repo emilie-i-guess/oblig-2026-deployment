@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="assets/styles/poster.css">
+  <link rel="stylesheet" href="assets/styles/styles.css">
+  <script src="assets/scripts/poster.js" defer></script>
+  <title>Poster Viewer</title>
+</head>
+
+<body>
+  <main>
+    <button id="toggle-button">Toggle Fullscreen</button>
+    <div id="width-display" class="width-display"></div>
+    <div id="poster-container" class="poster">
+      <div class="bg-svg">
+      <img src="assets/img/top.svg" alt="white background element" class="top" loading="lazy">
+      <img src="assets/img/new-blue.svg" alt="blue background element" class="new-blue" loading="lazy">
+      <img src="assets/img/midbak1.svg" alt="middle background" class="midbak1" loading="lazy">
+      <img src="assets/img/elvbak.svg" alt="blue river background" class="elvbak" loading="lazy">
+      <img src="assets/img/midbak2.svg" alt="middle background 2" class="midbak2" loading="lazy">
+      <img src="assets/img/nedbak.svg" alt="bottom background" class="nedbak" loading="lazy">
+      <img src="assets/img/footer.svg" alt="ntnu information" class="footer" loading="lazy">
+      </div>
+
+      <div class="top-half">
+        <div class="main-intro">
+          <h1 class="main-title">Webben og <span class="highlight">planeten</span> vår</h1>
+          <p class="intro-text">Oppdag webbens skjulte innvirkning på planeten</p>
+        </div>
+        <div class="floating-right">
+          <p><span class="bold">Internett</span> er helt supert, men det trenger <span class="bold">strøm</span> for å fungere</p>
+        </div>
+      </div>
+      
+      <div class="floating-left">
+        <p class="general-text"><span class="bold">Elektrisiteten</span> som brukes av nettet kan føre til noe som kalles <span class="bold">drivhusgasser</span></p>
+        <div class="floating-left-group">
+          <!--img src="assets/img/gass.svg" alt="gass" class="float-img small-bounce"-->
+          <svg xmlns="http://www.w3.org/2000/svg" width="130" height="100" viewBox="0 0 -10 70">
+            <image href="assets/img/gass.svg" x="0" y="0" width="75" height="75">
+              <!-- Bouncing animation -->
+              <animate
+                attributeName="y"
+                values="35;30;35"
+                dur="1s"
+                keyTimes="0;0.5;1"
+                repeatCount="indefinite" />
+            </image>
+          </svg>
+          <img src="assets/img/lyn.svg" alt="lightning bolt" class="shake" loading="lazy">
+        </div>
+          <div class="info-table">
+            <div class="not-renewable">
+              <h2>Ikke-fornybar energi</h2>
+              <ul>
+                <li>Olje</li>
+                <li>Kull</li>
+                <li>Naturgass</li>
+              </ul>
+            </div>
+            <div class="renewable">
+              <h2>Fornybar energi</h2>
+              <ul>
+                <li>Solenergi</li>
+                <li>Vindkraft</li>
+                <li>Vannkraft</li>
+                <li>Geotermisk energi</li>
+              </ul>
+            </div>
+          </div>
+      </div>
+
+      <section class="infographic">
+        <div class="card hot-days_text">
+          <h2>Varmere dager</h2><p>Flere varme dager kan være ubehagelige, og vi ønsker ikke dette</p>
+        </div>
+        
+        <div class="card weather_text">
+          <h2>Helsprøtt vær</h2><p>Stormer og skogbranner skjer oftere og blir verre</p>
+        </div>
+      
+        <div class="card food_text">
+          <h2>Mindre mat og vann</h2><p>Det blir vanskeligere å dyrke mat og finne rent vann</p>
+        </div>
+
+        <div class="card money_text">
+          <h2>Pengeproblemer</h2><p>Klimaproblemer kan koste mye penger å fikse</p>
+        </div>
+        
+        <div class="card nature_text">
+          <h2>Naturproblemer</h2><p>Det kan bli tøft for dyr og planter med det skiftende klimaet</p>
+        </div>
+        
+        <div class="card health_text">
+          <h2>Mennesker og helse</h2><p>Varme dager kan gjøre folk syke, og vi trenger å holde oss friske</p>
+        </div>
+        
+        <div class="card water_text">
+          <h2>Vannstanden øker</h2><p>Issmelting kan gjøre at vannstanden øker og det kan føre til flom</p>
+        </div>
+
+        <div class="card earth">
+          <img src="assets/img/klode.svg" alt="Sad Earth" class="globe" loading="lazy">
+        </div>
+
+        <div class="animated-cards">
+          <div class="card sky">
+            <img src="assets/img/sky.svg" alt="Crying sky" loading="lazy">
+          </div>
+
+          <div class="card sun">
+            <svg width="50" height="50" viewBox="0 0 50 50" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <g id="sun">
+                  <image href="assets/img/sol.svg" width="40" height="40" x="0" y="-5" />
+                </g>
+              </defs>
+              <use href="#sun">
+                <animate attributeName="opacity"
+                values="1;0.2;1"
+                dur="2s"
+                repeatCount="indefinite" />
+              </use>
+            </svg>
+          </div>
+
+          <div class="card money">
+            <svg width="400" height="250" viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg">
+              <path id="flybue" d="M 0 180 C 100 -50, 200 -50, 300 180" fill="none" stroke="none"/>
+              <defs>
+                <g id="penge">
+                  <image href="assets/img/penge.svg" width="40" height="40" x="-20" y="-20" />
+                </g>
+              </defs>
+              <use href="#penge">
+                <animateMotion dur="3s" repeatCount="indefinite">
+                  <mpath href="#flybue" />
+                </animateMotion>
+              </use>
+            </svg>
+          </div>
+          <div class="card bubble">
+            <img src="assets/img/bobble.svg" alt="Thought bubble" loading="lazy">
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+
+</html>

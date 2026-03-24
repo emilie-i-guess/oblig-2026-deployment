@@ -1,0 +1,155 @@
+/* Google Fonts */
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=IM+Fell+DW+Pica:ital@0;1&family=Limelight&display=swap");
+/* Colour variables */
+/* Variable for fallback font + font-weight/style */
+/* Variable for margin-top */
+html, #prize__button {
+  font-family: "IM Fell DW Pica", serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.header, h1, .big, .feature__item h2, .about, #the_end {
+  font-family: "Limelight", serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.header, .footer {
+  background-color: white;
+  padding: 1rem;
+  position: sticky;
+  max-width: 100%;
+  top: 0;
+  left: 0;
+  z-index: 1;
+}
+
+.header__nav {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+.header__list {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.header__item {
+  display: inline-block;
+}
+.header__link {
+  color: black;
+  padding: 0.5rem;
+  text-decoration: none;
+}
+
+.features {
+  margin-block-start: 5vh;
+  padding: 5vw 5vw;
+}
+
+.feature__item {
+  background: white;
+  padding: 3vw;
+  border-radius: 8px;
+  border: 2px solid black;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.prize__tag {
+  margin-block-start: 5vh;
+}
+
+/* Centering page content */
+* {
+  margin: auto;
+  text-align: center;
+}
+
+.features {
+  background-image: url(../img/dance.jpeg);
+  background-position: top;
+  min-block-size: 50vh;
+  margin: 3%;
+}
+
+#prize__button {
+  font-weight: bold;
+}
+
+button {
+  background-color: white;
+  color: black;
+  padding: 0.75rem;
+  margin: 1rem;
+  border-radius: 4px;
+}
+
+button:hover {
+  background-color: #f9f9f9;
+}
+
+.reviews {
+  padding: 4vw;
+  background: white;
+  text-align: center;
+}
+
+.review {
+  background: #f9f9f9;
+  padding: 3vw;
+  margin-block-end: 3vw;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+.review p {
+  font-size: 1.2rem;
+  color: black;
+}
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3vw;
+}
+
+.hero {
+  display: flex;
+  flex-direction: row;
+  padding: 3rem;
+  background-image: url(../img/gramophone-repeat.jpeg);
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  min-block-size: 80vh;
+}
+.hero__text {
+  color: black;
+  font-size: 2rem;
+  background-color: white;
+  border-radius: 8px;
+  border: 2px solid black;
+  padding: 0.75rem;
+}
+
+h2 {
+  margin-block-start: 1.5vh;
+}
+
+#the_end {
+  font-size: 3rem;
+  margin-block-start: 4vh;
+}
+
+p {
+  width: 50%;
+}
+
+.italic {
+  font-style: italic;
+}
+
+.big {
+  font-size: 1.75rem;
+}/*# sourceMappingURL=main.css.map */
