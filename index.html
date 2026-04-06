@@ -3,9 +3,38 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{Change title-this will be your potfolio hub page}</title>
+  <link rel="stylesheet" href="styles/main.css">
+  <title>Welcome to my portfolio website</title>
 </head>
 <body>
-  <p>This will be your potfolio hub page...</p>
+  <h1>WELCOME</h1>
+  <div class="intro">
+    <h2>About me and my work</h2>
+    <p>My name is Emilie Dyrvik Homlong, and I am on my second year as a web development student at NTNU.
+      This website is dedicated to a portfolio project in the IDG1293 Advanced CSS course.
+      Below are three projects I have been working on in this course.
+    </p>
+  </div>
+  <div class="projects">
+    <div class="project-card" id="project1" onclick="toggleProject(this)">
+      <h2>Responsive Product Website</h2>
+      <div class="content">
+        <a href="projects/oblig1/index.html" class="project-link">OPEN PROJECT</a>
+      </div>
+    </div>
+    <div class="project-card" id="project2" onclick="toggleProject(this)">
+      <h2>Animated Interactive Poster</h2>
+      <div class="content">
+        <a href="projects/oblig2/index.html" class="project-link">OPEN PROJECT</a>
+      </div>
+    </div>
+    <div class="project-card" id="project3" onclick="toggleProject(this)">
+      <h2>Scrollytelling</h2>
+      <div class="content">
+        <a href="projects/oblig3/index.html" class="project-link">OPEN PROJECT</a>
+      </div>
+    </div>
+  </div>
+  <script src="scripts/portfolio.js"></script>
 </body>
 </html>

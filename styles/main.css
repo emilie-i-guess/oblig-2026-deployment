@@ -2,4 +2,42 @@
    Portfolio Main Styles
    ==================================== */
 
-/* --- You must decide the main structure of this project and how you are going to style it... --- */
+/* Card styling */
+.project-card {
+   background: #f4f4f4;
+   margin-bottom: 1.25rem;
+   padding: 1.25rem;
+   cursor: pointer;
+   border-radius: 0.5rem;
+   transition: background 0.3s ease;
+}
+
+.project-card:hover {
+   background: #e0e0e0;
+}
+
+/* Hide content as default */
+.content {
+   max-height: 0;
+   overflow: hidden;
+   transition: max-height 0.4s ease-in-out, opacity 0.3s ease;
+   opacity: 0;
+}
+
+/* "Active" card */
+.project-card.active .content {
+   max-height: 200px;
+   opacity: 1;
+   padding-top: 1rem;
+}
+
+/* Button */
+.project-link {
+   display: inline-block;
+   margin-top: 10px;
+   padding: 10px 20px;
+   background: #333;
+   color: white;
+   text-decoration: none;
+   border-radius: 5px;
+}
