@@ -1,11 +1,76 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>...</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="assets/styles/main.css">
+    <title>Dapper Gramophone</title>
 </head>
 <body>
-  <p>Your project 1 page/site will be implemented here</p>
+    <!-- A header with a nav for nice web design, contains no active links whatsoever. -->
+    <!-- Code from BEM lab (only header section) -->
+    <header class="header">
+        <nav class="header__nav">
+            <ul class="header__list">
+              <li class="header__item">
+                <a href="" class="header__link">Gramophones</a>
+              </li>
+              <li class="header__item">
+                <a href="" class="header__link">Records</a>
+              </li>
+              <li class="header__item">
+                <a href="" class="header__link">Typewriters</a>
+              </li>
+              <li class="header__item">
+                <a href="" class="header__link">Miscellaneous</a>
+              </li>
+            </ul>
+          </nav>
+    </header>
+    <main>  
+        <section class="hero">
+            <div class="hero__text">
+                <h1>Dapper Gramophone!</h1>
+            </div>
+        </section>
+        <div class="prize__tag">
+          <button id="prize__button">Now for only <span class="big">$50</span></button>
+        </div>
+        
+        <section class="features">
+          <div class="feature__item">
+            <h2>Excellent sound quality.</h2>
+            <p>Play your favorite records with the crispest sound quality, in the comfort of your own home.</p>
+          </div>
+          <div class="feature__item">
+            <h2>Dapper design.</h2>
+            <p>Sleek and stylish. Simply elegant.</p>
+          </div>
+          <div class="feature__item">
+            <h2>Listen to what you want, whenever you want.</h2>
+            <p>Jazz, blues, opera or maybe classical? The Dapper Gramophone plays it all.</p>
+          </div>
+        </section>
+        
+        <section class="reviews">
+          <div class="review">
+            <p><span class="italic">"Bee's knees!"</span> - Sarah, Oklahoma City.</p>
+          </div>
+          <div class="review">
+            <p><span class="italic">"Just swell. My wife and I love it, highly recommended!"</span> - Kevin, Chicago.</p>
+          </div>
+          <div class="review">
+            <p><span class="italic">"The best purchase I've made in a while. Worth every buck."</span> - Pierre, Washington D.C.</p>
+          </div>
+        </section>
+        
+        <div class="buy__now">
+          <button id="buy__button"><span class="big">BUY NOW</span></button>
+        </div>
+    </main>
+    <footer class="footer">
+        <p>Go to <span class=about><a href="about/about.html">About</a></span> page.</p>
+    </footer>
+  
 </body>
 </html>
