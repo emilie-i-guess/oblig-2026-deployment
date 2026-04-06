@@ -13,6 +13,59 @@ if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
   document.querySelectorAll('animateTransform').forEach(anim => anim.remove());
 }
 
+//Code for duplicating a lot of SVG trash
+document.addEventListener("DOMContentLoaded", () => {
+  const zones = document.querySelectorAll('.trash-canvas');
+  const templates = ['#__crushed_can', '#__plastic_wrap', '#__plastic_bucket', '#__plastic_fragments', '#__bottle_alt', '#__plasticbag_alt', 
+    '#__litter_yellow', '#__litter_dark', '#__cup_alt'
+  ];
+
+  // Generates a lot of trash
+  zones.forEach(zone => {
+    for (let i = 0; i < 200; i++) {
+      const use = document.createElementNS("http://www.w3.org/2000/svg", "use");
+      use.setAttributeNS("http://www.w3.org/1999/xlink", "href", templates[Math.floor(Math.random() * templates.length)]);
+      
+      // Spreads trash randomly
+      const x = Math.random() * 3000 - 1500;
+      const y = Math.random() * 1000 - 500;
+      const scale = 0.4 + Math.random();
+      const rotation = Math.random() * 360;
+
+      use.setAttribute("transform", `translate(${x}, ${y}) rotate(${rotation}, 2100, 1300) scale(${scale})`);
+      use.style.opacity = 0.2 + Math.random() * 0.6;
+      zone.appendChild(use);
+    }
+  });
+
+  // GSAP animations to animate all 'use' elements in an infinite loop
+  gsap.to(".trash-canvas use", {
+    x: "+=30",
+    y: "+=20",
+    rotation: "+=15",
+    duration: "random(3, 5)",
+    repeat: -1,
+    yoyo: true,
+    ease: "sine.inOut",
+    stagger: {
+      amount: 2,
+      from: "random"
+    }
+  });
+
+  // Intersection Observer for visibility
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+      }
+    });
+  }, { threshold: 0.1 });
+
+  zones.forEach(zone => observer.observe(zone));
+});
+
+
 /* SCENE4 (not timeline related) */
 // Animating the brows of our characters scene4
 const brows = [

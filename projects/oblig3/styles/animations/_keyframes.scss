@@ -51,17 +51,13 @@
     100% {
       transform: rotate(0deg);
     }
-  }
-  #depth3__fin {
-    animation: wiggle 2s ease-in-out infinite;
-  }
+}
 
-
-  @keyframes spinOnce {
-    from {
-      transform: translateX(-50%) rotate(0deg);
-    }
-    to {
-      transform: translateX(-50%) rotate(360deg);
-    }
+@keyframes spinOnce {
+  from {
+    transform: translateX(-50%) rotate(0deg);
+  }
+  to {
+    transform: translateX(-50%) rotate(360deg);
+  }
 }

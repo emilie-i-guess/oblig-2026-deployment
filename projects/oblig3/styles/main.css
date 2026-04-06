@@ -73,10 +73,6 @@
     transform: rotate(0deg);
   }
 }
-#depth3__fin {
-  animation: wiggle 2s ease-in-out infinite;
-}
-
 @keyframes spinOnce {
   from {
     transform: translateX(-50%) rotate(0deg);
@@ -452,7 +448,7 @@ body {
   height: auto;
 }
 
-#depth3__trash {
+#depth3__trash, #depth3__more-trash {
   position: absolute;
   bottom: 0;
   left: 0;
@@ -465,6 +461,23 @@ body {
   bottom: 0;
   left: 0;
   width: 100%;
+  z-index: 100;
+}
+
+#depth3__fin {
+  animation: wiggle 2s ease-in-out infinite;
+}
+
+.trash-canvas {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 1s ease-in-out;
+}
+.trash-canvas.is-visible {
+  opacity: 1;
+}
+.trash-canvas use {
+  filter: blur(0.5px);
 }
 
 .scene3__facts2 {
