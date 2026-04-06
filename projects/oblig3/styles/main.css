@@ -309,18 +309,10 @@ body {
   transform: translateY(0); /* <-- changed */
   z-index: 1000;
 }
-.story__content {
-  max-width: 600px;
-  text-align: center;
-}
 .story__info {
   font-size: clamp(2rem, 1.8158rem + 0.8421vw, 2.5rem);
   margin-top: 2rem;
   color: #0077b6;
-}
-.story__text {
-  font-size: clamp(1.3889rem, 1.3111rem + 0.3556vw, 1.6rem);
-  line-height: 1.6;
 }
 
 /* SCENE 1 */
