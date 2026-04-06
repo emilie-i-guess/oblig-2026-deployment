@@ -1,4 +1,27 @@
 @import url("https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&display=swap");
+@keyframes color-animation { /* Code from https://alvarotrigo.com/blog/css-text-animations/ for a colorful text animation */
+  0% {
+    color: var(--color-1);
+  }
+  32% {
+    color: var(--color-1);
+  }
+  33% {
+    color: var(--color-2);
+  }
+  65% {
+    color: var(--color-2);
+  }
+  66% {
+    color: var(--color-3);
+  }
+  99% {
+    color: var(--color-3);
+  }
+  100% {
+    color: var(--color-1);
+  }
+}
 @keyframes wave {
   0% {
     transform: translateY(0);
@@ -248,6 +271,30 @@ body {
   text-align: center;
   width: min(95%, 60ch);
   margin-inline: auto;
+}
+
+.animated-text {
+  font-weight: 500;
+  /* Code from https://alvarotrigo.com/blog/css-text-animations/ */
+  animation: color-animation 4s linear infinite;
+}
+
+.title-word-1 {
+  --color-1: #DF8453;
+  --color-2: #3D8DAE;
+  --color-3: #E4A9A8;
+}
+
+.title-word-2 {
+  --color-1: #DBAD4A;
+  --color-2: #ACCFCB;
+  --color-3: #17494D;
+}
+
+.title-word-3 {
+  --color-1: #ACCFCB;
+  --color-2: #E4A9A8;
+  --color-3: #ACCFCB;
 }
 
 .story {
