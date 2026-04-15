@@ -7,79 +7,87 @@
   <title>Welcome to my portfolio website</title>
 </head>
 <body>
-  <h1>WELCOME</h1>
-  <div class="intro">
-    <h2>About me and my work</h2>
-    <p>My name is Emilie Dyrvik Homlong, and I am on my second year as a web development student at NTNU.</p>
-    <p>This website is dedicated to a portfolio project in the IDG1293 Advanced CSS course.</p>
-    <p>Below are three projects I have been working on in this course.</p>
+  <img src="assets/gasp.jpg" alt="">
+  <div class="fade-in-text">
+    <h1>WELCOME</h1>
   </div>
-  <div class="projects">
-    <div class="project-card" id="project1" onclick="toggleProject(this)">
-      <h2>Responsive Product Website</h2>
-      <div class="content">
-        <h3>Description</h3>
-        <h3>Requirements</h3>
-        <h3>Reflections</h3>
-        <a href="projects/oblig1/index.html" class="project-link">OPEN PROJECT</a>
+  <section class="fade-in">
+    <div class="intro">
+      <h2>About me and my work</h2>
+      <p>My name is Emilie Dyrvik Homlong, and I am on my second year as a web development student at NTNU.</p>
+      <p>This website is dedicated to a portfolio project in the <strong>IDG1293 Advanced CSS</strong> course.</p>
+      <p>Below are three projects I have been working on during this course.</p>
+    </div>
+    <div class="projects">
+      <div class="project-card" id="project1" onclick="toggleProject(this)">
+        <h3>Project 1</h3>
+        <h2>Responsive Product Website</h2>
+        <div class="content">
+          <h3>Description</h3>
+          <h3>Requirements</h3>
+          <h3>Reflections</h3>
+          <a href="projects/oblig1/index.html" class="project-link">OPEN PROJECT</a>
+        </div>
+      </div>
+      <div class="project-card" id="project2" onclick="toggleProject(this)">
+        <h3>Project 2</h3>
+        <h2>Animated Interactive Poster</h2>
+        <div class="content">
+          <h3>Description</h3>
+          <h3>Requirements</h3>
+          <h3>Reflections</h3>
+          <a href="projects/oblig2/index.html" class="project-link">OPEN PROJECT</a>
+        </div>
+      </div>
+      <div class="project-card" id="project3" onclick="toggleProject(this)">
+        <h3>Project 3</h3>
+        <h2>Scrollytelling</h2>
+        <div class="content">
+          <section>
+            <h3>Project Overview</h3>
+            <p>
+              The goal of this project was to raise awareness about <strong>UN Sustainable Development Goal 14: Life Below Water</strong>. 
+              By merging factual data on plastic pollution with a character-driven narrative, we aimed to show the direct impact of 
+              human behavior on marine ecosystems.
+            </p>
+          </section>
+
+          <section>
+            <h3>Process & Brainstorming</h3>
+            <p>
+              During ideation, we explored several SDGs, including Goal 6 (Clean Water). We eventually landed on a story for Goal 14 
+              where two characters at the beach undergo a mindset shift. The narrative was mapped out through hand-drawn storyboards 
+              (available in <code>/img/storyboard.jpeg</code>) to ensure a smooth flow across four key scenes.
+            </p>
+          </section>
+
+          <section>
+            <h3>Technology Stack</h3>
+            <ul>
+              <li><strong>HTML5 & CSS3:</strong> Semantic structure and Keyframe animations.</li>
+              <li><strong>GSAP (GreenSock):</strong> Advanced scroll-based sequences using ScrollTrigger and Timelines.</li>
+              <li><strong>JavaScript:</strong> Logic handling and IntersectionObserver for scroll triggers.</li>
+              <li><strong>SVG:</strong> Custom vector assets designed in Illustrator with <code>animateTransform</code>.</li>
+            </ul>
+          </section>
+
+          <section>
+            <h3>My Contributions & Reflections</h3>
+            <p>
+              In this group collaboration with Adrian Malvik and Marte Kaland, I was responsible for:
+            </p>
+            <ul>
+              <li><strong>Scene 4 & Interaction:</strong> Animating the final scene and scripting the "click-to-clean" mechanic.</li>
+              <li><strong>UI/UX Improvements:</strong> Designing SVG sparkle assets and implementing the smooth "Scroll to Top" functionality.</li>
+              <li><strong>Refinement:</strong> Post-feedback, I optimized the individual version by increasing visual debris for realism, 
+                  fixing HTML validation errors, and implementing lazy loading for better sustainability and performance.</li>
+            </ul>
+          </section>
+          <a href="projects/oblig3/index.html" class="project-link">OPEN PROJECT</a>
+        </div>
       </div>
     </div>
-    <div class="project-card" id="project2" onclick="toggleProject(this)">
-      <h2>Animated Interactive Poster</h2>
-      <div class="content">
-        <h3>Description</h3>
-        <h3>Requirements</h3>
-        <h3>Reflections</h3>
-        <a href="projects/oblig2/index.html" class="project-link">OPEN PROJECT</a>
-      </div>
-    </div>
-    <div class="project-card" id="project3" onclick="toggleProject(this)">
-      <h2>Scrollytelling</h2>
-      <div class="content">
-        <section>
-          <h3>Project Overview</h3>
-          <p>
-            The goal of this project was to raise awareness about <strong>UN Sustainable Development Goal 14: Life Below Water</strong>. 
-            By merging factual data on plastic pollution with a character-driven narrative, we aimed to show the direct impact of 
-            human behavior on marine ecosystems.
-          </p>
-        </section>
-
-        <section>
-          <h3>Process & Brainstorming</h3>
-          <p>
-            During ideation, we explored several SDGs, including Goal 6 (Clean Water). We eventually landed on a story for Goal 14 
-            where two characters at the beach undergo a mindset shift. The narrative was mapped out through hand-drawn storyboards 
-            (available in <code>/img/storyboard.jpeg</code>) to ensure a smooth flow across four key scenes.
-          </p>
-        </section>
-
-        <section>
-          <h3>Technology Stack</h3>
-          <ul>
-            <li><strong>HTML5 & CSS3:</strong> Semantic structure and Keyframe animations.</li>
-            <li><strong>GSAP (GreenSock):</strong> Advanced scroll-based sequences using ScrollTrigger and Timelines.</li>
-            <li><strong>JavaScript:</strong> Logic handling and IntersectionObserver for scroll triggers.</li>
-            <li><strong>SVG:</strong> Custom vector assets designed in Illustrator with <code>animateTransform</code>.</li>
-          </ul>
-        </section>
-
-        <section>
-          <h3>My Contributions & Reflections</h3>
-          <p>
-            In this group collaboration with Adrian Malvik and Marte Kaland, I was responsible for:
-          </p>
-          <ul>
-            <li><strong>Scene 4 & Interaction:</strong> Animating the final scene and scripting the "click-to-clean" mechanic.</li>
-            <li><strong>UI/UX Improvements:</strong> Designing SVG sparkle assets and implementing the smooth "Scroll to Top" functionality.</li>
-            <li><strong>Refinement:</strong> Post-feedback, I optimized the individual version by increasing visual debris for realism, 
-                fixing HTML validation errors, and implementing lazy loading for better sustainability and performance.</li>
-          </ul>
-        </section>
-        <a href="projects/oblig3/index.html" class="project-link">OPEN PROJECT</a>
-      </div>
-    </div>
-  </div>
+  </section>
   <script src="scripts/portfolio.js"></script>
 </body>
 </html>

@@ -3,6 +3,30 @@
  * You are allowed to include some JavaScript for small task like to handle navigation between projects, detail views, and interactive elements.
  */
 
+// Fade in effect on main content
+const appearOptions = {
+    threshold: 0.1,
+    rootMargin: "0px 0px -50px 0px"
+};
+
+const appearOnScroll = new IntersectionObserver(function(entries, appearOnScroll) {
+    entries.forEach(entry => {
+        if (!entry.isIntersecting) {
+            return;
+        } else {
+            entry.target.classList.add('appear');
+            appearOnScroll.unobserve(entry.target);
+        }
+    });
+}, appearOptions);
+
+const faders = document.querySelectorAll('.fade-in');
+faders.forEach(fader => {
+    appearOnScroll.observe(fader);
+});
+
+
+// Project section
 function toggleProject(element) {
     // Finding out if this project is already been opened
     const isOpen = element.classList.contains('active');
