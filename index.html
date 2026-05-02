@@ -7,7 +7,16 @@
   <title>Welcome to my portfolio website</title>
 </head>
 <body>
-  <img src="assets/gasp.jpg" alt="">
+  <div class="nav-menu">
+    <nav id="top-nav">
+      <ul>
+        <li><a href="./index.html">Home</a></li>
+        <li><a href="./projects/oblig1/index.html">Dapper Gramophone</a></li>
+        <li><a href="./projects/oblig2/index.html">The Web and Our Planet</a></li>
+        <li><a href="./projects/oblig3/index.html">Just A Bottle</a></li>
+      </ul>
+    </nav>
+  </div>
   <div class="fade-in-text">
     <h1>WELCOME</h1>
   </div>
@@ -21,73 +30,176 @@
     <div class="projects">
       <div class="project-card" id="project1" onclick="toggleProject(this)">
         <h3>Project 1</h3>
-        <h2>Responsive Product Website</h2>
+        <h2>Dapper Gramophone &mdash; Responsive Product Website</h2>
         <div class="content">
-          <h3>Description</h3>
-          <h3>Requirements</h3>
-          <h3>Reflections</h3>
+          <section>
+            <h3>Description</h3>
+            <p>
+              This project is a responsive product landing page for a vintage-style gramophone, designed with a focus on modern CSS methodologies and fluid layouts. 
+              The goal was to capture the aesthetic of the 1920s through deliberate choices in typography, imagery, and copywriting, while maintaining a clean and professional technical execution.          
+            </p>
+            <p>
+              The design utilizes a high-contrast palette—black text on a white background—to ensure excellent readability. A clear visual hierarchy is established using the Limelight font for headers and the "buy" button, while IM Fell DW Pica is used for body text to maintain the era-appropriate feel.
+            </p>
+          </section>
+
+          <section>
+            <h3>Requirements</h3>
+             <p>
+              To meet the technical criteria for modern web development and intrinsic responsiveness, the following methods were implemented:
+            </p>
+            <ul>
+              <li><strong>BEM Methodology:</strong>Used Block, Element, Modifier naming conventions (e.g., .hero and .hero__text) to ensure the (S)CSS remains modular and easy to navigate.</li>
+              <li><strong>Responsiveness without Media Queries:</strong>
+                Instead of using fixed breakpoints, the site relies on flexbox and grid to allow the content to adapt naturally. By using viewport units (vw, vh) and percentage-based widths, the layout scales dynamically to any screen size.
+              </li>
+              <li><strong>Layout Patterns:</strong>
+                <ul>
+                  <li><strong>Cover:</strong>
+                    Applied to the hero section using min-block-size: 80vh to ensure the product image and title always fill the screen effectively.
+                  </li>
+                  <li><strong>Stack:</strong>
+                    Used in the features section with CSS Grid to organize items into a flexible three-column layout.
+                  </li>
+                </ul>
+              </li>
+              <li><strong>Logical Properties:</strong>
+                Implemented properties like margin-block-start and margin-block-end instead of margin-top/bottom to make the codebase more globally accessible and adaptable to different writing modes.
+              </li>
+              <li><strong>Axioms:</strong>
+                Set consistent constraints, such as a 100% max-width for the header and footer, to ensure predictable behavior across all devices.
+              </li>
+            </ul>
+          </section>
+
+          <section>
+            <h3>Reflections</h3>
+            <p>
+              This project served as a valuable exercise in building "intrinsically responsive" websites. 
+              Moving away from traditional media queries forced me to rely on the inherent flexibility of CSS Grid and Flexbox, resulting in a more robust and fluid user experience.
+            </p>
+            <p>
+              I found that using Logical Properties is a small but powerful shift in mindset that prepares a project for internationalization. 
+              While this specific project did not require the use of Modifiers within the BEM system, the structural clarity provided by Blocks and Elements made the styling process significantly more organized. 
+              Balancing the 1920s vintage aesthetic with modern coding standards was a rewarding challenge that highlighted the importance of choosing the right tools for both design and performance.
+            </p>
+          </section>
+
+    
           <a href="projects/oblig1/index.html" class="project-link">OPEN PROJECT</a>
         </div>
       </div>
       <div class="project-card" id="project2" onclick="toggleProject(this)">
         <h3>Project 2</h3>
-        <h2>Animated Interactive Poster</h2>
+        <h2>The Web and Our Planet &mdash; Animated Interactive Poster</h2>
         <div class="content">
-          <h3>Description</h3>
-          <h3>Requirements</h3>
-          <h3>Reflections</h3>
+          <section>
+            <h3>Description</h3>
+            <p>
+              This project involves the creation of a dynamic, interactive web poster based on
+              <a href="https://www.ntnu.no/documents/10401/0/web_poster1.pdf/ef46a3c3-6a8a-1c59-1f3a-d3f73713ec17?t=1695296028666">
+                <strong>"Webben og planeten vår"</strong></a> ("The Web and Our Planet").
+              The goal was to translate a static graphic design into a responsive digital format that maintains its aesthetic integrity across different screen sizes. 
+              By utilizing a blend of SVG illustrations and advanced CSS techniques, the poster is transformed from a flat image into a living document that reacts to the user's viewport.
+            </p> 
+          </section>
+
+          <section>
+            <h3>Requirements</h3>
+            <p>
+              To demonstrate a comprehensive understanding of front-end styling and vector graphics, the following technical requirements were implemented:
+            </p>
+            <ul>
+              <li><strong>Advanced Animations:</strong>
+                A 50/50 mix of SMIL (Synchronized Multimedia Integration Language) for SVG-native movement and CSS Keyframes for layout-driven animations.
+              </li>
+              <li><strong>CSS Drawing & SVGs:</strong>
+                Integration of scalable vector graphics to ensure all visual elements remain crisp and high-quality regardless of the zoom level or screen resolution.
+              </li>
+              <li><strong>Fluid Typography & Modular Scales:</strong>
+                Implementation of the clamp() function and SCSS variables to create a mathematical relationship between screen width and font size, aiming for a harmonious text flow.
+              </li>
+              <li><strong>Aspect Ratio Preservation:</strong>
+                Using CSS properties to ensure the poster maintains its specific proportions (preserving the "poster look") even when the "Toggle Fullscreen" mode is activated.
+              </li>
+              <li><strong>SCSS Architecture:</strong>
+                Use of SASS for better code organization, leveraging variables and nesting to maintain a DRY (Don't Repeat Yourself) and scalable stylesheet.
+              </li>
+            </ul>
+          </section>
+
+          <section>
+            <h3>Reflections</h3>
+            <p>
+              This project represents a significant personal milestone in my learning path. Having misunderstood the initial brief, I treated this second iteration as an opportunity to deep-dive into the complexities of responsive design.
+            </p>
+            <p>
+              While I am proud of the animation mix and the cleaner SCSS structure, the project provided a valuable lesson in the limitations of Fluid Typography and scalability. 
+              I found that clamp() did not scale as aggressively as I intended for very large displays, leaving text smaller than desired in fullscreen mode. 
+              I also experienced that the elements fell more into place on a smaller screen size and therefore looked true to the original poster, but were unfortunately shifted around on the larger one.
+              Quite a challenge!
+            </p>
+          </section>
+        
           <a href="projects/oblig2/index.html" class="project-link">OPEN PROJECT</a>
         </div>
       </div>
       <div class="project-card" id="project3" onclick="toggleProject(this)">
         <h3>Project 3</h3>
-        <h2>Scrollytelling</h2>
+        <h2>Just A Bottle &mdash; A Scrollytelling</h2>
         <div class="content">
           <section>
-            <h3>Project Overview</h3>
+            <h3>Description</h3>
             <p>
               The goal of this project was to raise awareness about <strong>UN Sustainable Development Goal 14: Life Below Water</strong>. 
-              By merging factual data on plastic pollution with a character-driven narrative, we aimed to show the direct impact of 
-              human behavior on marine ecosystems.
+              The project merges factual data regarding plastic pollution with a character-driven narrative, following two beachgoers as they undergo a mindset shift. 
+              By transforming static information into an immersive, scroll-based story, the project aims to bridge the gap between human behavior and its direct impact on marine ecosystems.
             </p>
           </section>
 
           <section>
-            <h3>Process & Brainstorming</h3>
+            <h3>Requirements</h3>
             <p>
-              During ideation, we explored several SDGs, including Goal 6 (Clean Water). We eventually landed on a story for Goal 14 
-              where two characters at the beach undergo a mindset shift. The narrative was mapped out through hand-drawn storyboards 
-              (available in <code>/img/storyboard.jpeg</code>) to ensure a smooth flow across four key scenes.
+              To deliver a high-performance, narrative-driven experience, we utilized a modern tech stack focused on performance and fluid motion:
             </p>
-          </section>
-
-          <section>
-            <h3>Technology Stack</h3>
             <ul>
-              <li><strong>HTML5 & CSS3:</strong> Semantic structure and Keyframe animations.</li>
-              <li><strong>GSAP (GreenSock):</strong> Advanced scroll-based sequences using ScrollTrigger and Timelines.</li>
-              <li><strong>JavaScript:</strong> Logic handling and IntersectionObserver for scroll triggers.</li>
-              <li><strong>SVG:</strong> Custom vector assets designed in Illustrator with <code>animateTransform</code>.</li>
+              <li><strong>Advanced Animation (GSAP & ScrollTrigger):</strong>
+                Orchestrated complex scroll-based sequences and timelines to synchronize the narrative with the user’s movement.
+              </li>
+              <li><strong>Vector Graphics (SVG & Illustrator):</strong>
+                Developed custom vector assets and implemented animateTransform for lightweight, scalable motion.
+              </li>
+              <li><strong>Interactive Logic:</strong>
+                Used JavaScript and the IntersectionObserver API to handle scroll triggers and interactive gameplay elements.
+              </li>
+              <li><strong>Sustainability & Performance:</strong>
+                Applied Lazy Loading for assets and optimized HTML structure to reduce the page’s digital carbon footprint and improve load times.
+              </li>
             </ul>
           </section>
 
           <section>
-            <h3>My Contributions & Reflections</h3>
+            <h3>Reflections</h3>
             <p>
-              In this group collaboration with Adrian Malvik and Marte Kaland, I was responsible for:
+              Working in a collaborative group setting with <strong>Adrian Malvik</strong> and <strong>Marte Kaland</strong> allowed me to focus on the intersection of UI/UX and interactive storytelling. 
+              I was specifically responsible for the final scene, where I developed a "click-to-clean" mechanic to give the user a sense of agency.
             </p>
-            <ul>
-              <li><strong>Scene 4 & Interaction:</strong> Animating the final scene and scripting the "click-to-clean" mechanic.</li>
-              <li><strong>UI/UX Improvements:</strong> Designing SVG sparkle assets and implementing the smooth "Scroll to Top" functionality.</li>
-              <li><strong>Refinement:</strong> Post-feedback, I optimized the individual version by increasing visual debris for realism, 
-                  fixing HTML validation errors, and implementing lazy loading for better sustainability and performance.</li>
-            </ul>
+            <p>
+              Post-project, I took the initiative to refine the experience further by optimizing the code for HTML validation and enhancing the realism of the environmental impact shown in Scene 3. 
+              This project deepened my proficiency with GSAP and reinforced the importance of performance-oriented web development—proving that even "heavy" animation sequences can be made sustainable through lazy loading and clean scripting. 
+              My main takeaway was how powerful a narrative can be when supported by smooth, intentional interactions.
+            </p>
           </section>
           <a href="projects/oblig3/index.html" class="project-link">OPEN PROJECT</a>
         </div>
       </div>
     </div>
   </section>
+  <div class="footer">
+    <footer>
+      <p>This portfolio website was created as a part of the <strong>IDG1293 Advanced CSS</strong> course at NTNU Gjøvik.</p>
+    </footer>
+  </div>
   <script src="scripts/portfolio.js"></script>
 </body>
 </html>
