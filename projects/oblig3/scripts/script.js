@@ -13,26 +13,33 @@ if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
   document.querySelectorAll('animateTransform').forEach(anim => anim.remove());
 }
 
-//Code for duplicating a lot of SVG trash
+// Code for duplicating a lot of SVG trash
 document.addEventListener("DOMContentLoaded", () => {
   const zones = document.querySelectorAll('.trash-canvas');
   const templates = ['#__crushed_can', '#__plastic_wrap', '#__plastic_bucket', '#__plastic_fragments', '#__bottle_alt', '#__plasticbag_alt', 
     '#__litter_yellow', '#__litter_dark', '#__cup_alt'
   ];
 
-  // Generates a lot of trash
+  // Generates trash — more in each deeper zone
   zones.forEach(zone => {
-    for (let i = 0; i < 200; i++) {
+    const depthEl = zone.closest('[id^="scene3__depth"]');
+    const depthNum = depthEl ? parseInt(depthEl.id.replace('scene3__depth', ''), 10) : 1;
+    const count = 150 * depthNum; // depth1→150, depth2→300, depth3→450
+
+    // All trash-canvas SVGs share viewBox="0 0 3365.59 1596.6"
+    const W = 3366, H = 1597, margin = 150;
+
+    for (let i = 0; i < count; i++) {
       const use = document.createElementNS("http://www.w3.org/2000/svg", "use");
       use.setAttributeNS("http://www.w3.org/1999/xlink", "href", templates[Math.floor(Math.random() * templates.length)]);
-      
-      // Spreads trash randomly
-      const x = Math.random() * 3000 - 1500;
-      const y = Math.random() * 1000 - 500;
-      const scale = 0.4 + Math.random();
+
+      const x = margin + Math.random() * (W - 2 * margin);
+      const y = margin + Math.random() * (H - 2 * margin);
+      const scale = 0.4 + Math.random() * 0.8;
       const rotation = Math.random() * 360;
 
-      use.setAttribute("transform", `translate(${x}, ${y}) rotate(${rotation}, 2100, 1300) scale(${scale})`);
+      // Rotate around the item's own anchor, not a distant point
+      use.setAttribute("transform", `translate(${x}, ${y}) rotate(${rotation}) scale(${scale})`);
       use.style.opacity = 0.2 + Math.random() * 0.6;
       zone.appendChild(use);
     }
