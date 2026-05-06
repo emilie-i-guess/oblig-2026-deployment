@@ -3,6 +3,7 @@
     position: relative;
     width: 100%;
     height: 100vh; // Each depth section takes full viewport height
+    overflow: hidden; // contain all absolute children
     transition: background 0.5s ease;
 }
 .scene3__more-trash {
@@ -11,7 +12,8 @@
     left: 0;
     width: 100%;
     height: 100%;
-    overflow: visible; // allow items near edges to remain visible
+    z-index: 0; // explicit low stacking level so fact boxes can go above
+    overflow: hidden; // clip SVG content to the viewBox boundary
 }
 #scene3__depth1 {
     background: linear-gradient(to bottom, #98e9f4, #005577); // Light to dark blue
