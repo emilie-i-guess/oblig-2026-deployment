@@ -4,21 +4,26 @@
 
 @import url('https://fonts.googleapis.com/css2?family=Amarante&family=Galdeano&display=swap');
 
+html {
+   overflow-x: hidden;
+}
 
 body {
    text-align: center;
-   margin: 1.25rem;
+   margin: 0;
    padding: 3rem;
    font-family: "Galdeano", sans-serif;
    font-size: 2rem;
    color: #232323;
    background: linear-gradient(#A358E8, blueviolet);
-   overflow-x: hidden;
+   
 }
 
 .fade-in-text {
   animation: fadeIn 5s;
   margin-block-start: 18rem;
+  width: 100%;
+  text-align: center;
 }
 
 @keyframes fadeIn {
@@ -27,30 +32,29 @@ body {
 }
 
 h1 {
-   font-size: 10rem;
+   font-size: clamp(2.5rem, 15vw, 10rem);
 }
 
 h1, h2, h3, #top-nav ul {
    font-family: "Amarante", sans-serif;
 }
 
+li {
+   padding-bottom: 2rem;
+}
+
 .nav-menu, .footer {
    position: absolute;
+   left: 0;
+   right: 0;
    padding: 1.5rem;
-   width: 100%;
    background-color: #232323;
    font-size: 1.5rem;
+   color: white;
 }
 
 .nav-menu {
    top: 0;
-   left: 0;
-}
-
-.footer {
-   left: 0;
-   right: 0;
-   color: white;
 }
 
 #top-nav ul {
@@ -67,6 +71,8 @@ h1, h2, h3, #top-nav ul {
    transform: translateY(20px);
    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
    visibility: hidden;
+   width: 100%;
+   text-align: center;
 
    &.appear {
       opacity: 1;
@@ -76,22 +82,29 @@ h1, h2, h3, #top-nav ul {
 }
 
 .intro {
-   margin: 5rem 10rem;
+   margin: 5rem auto;
+   padding: 0 10rem;
+   max-width: 1200px;
 }
 
 .projects {
-   margin: 10rem;
    display: flex;
    flex-direction: column;
    align-items: center;
    gap: 2rem;
+   margin: 0 auto 5rem auto;
+   padding: 0 1rem;
+   max-width: 100%;
 }
 
 /* Card styling */
 .project-card {
-   max-width: 40%;
+   max-width: 60%;
+   min-width: 0;
+   overflow-wrap: break-word;
+   word-break: break-word;
    background: #561493;
-   margin-bottom: 1.25rem;
+   margin-block-end: 1.25rem;
    padding: 2rem;
    cursor: pointer;
    border-radius: 0.5rem;
@@ -102,6 +115,10 @@ h1, h2, h3, #top-nav ul {
       background: #701AC0;
    }
 
+   * {
+      min-width: 0;
+   }
+
    /* "Active" card */
    &.active {
       background: #701AC0;
@@ -109,7 +126,7 @@ h1, h2, h3, #top-nav ul {
       .content {
          max-height: max-content;
          opacity: 1;
-         padding-top: 1rem;
+         padding-block-start: 1rem;
       }
    }
 }
@@ -127,7 +144,7 @@ h1, h2, h3, #top-nav ul {
 /* Button */
 .project-link {
    display: inline-block;
-   margin-top: 10px;
+   margin-block-start: 10px;
    padding: 10px 20px;
    background: #333;
    color: white;
@@ -137,4 +154,70 @@ h1, h2, h3, #top-nav ul {
    &:hover {
       background: #424242;
    }
+}
+
+@media (max-width: 768px) {
+  body {
+    padding: 1.5rem;
+  }
+
+  .fade-in-text {
+    margin-block-start: 10rem;
+  }
+
+  .intro {
+    margin: 3rem auto;
+    padding: 0 1rem;
+  }
+
+  .projects {
+    margin: 3rem auto 5rem auto;
+    padding: 0 1rem;
+  }
+
+  .project-card {
+    max-width: 100%;
+    padding: 1.5rem;
+    overflow-wrap: break-word;
+    word-break: break-word;
+  }
+
+  #top-nav ul {
+    gap: 1.5rem;
+    font-size: 0.7em;
+    
+  }
+
+  .footer {
+    padding: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  body {
+    font-size: 1.6rem;
+    padding: 1rem;
+  }
+
+  .fade-in-text {
+    margin-block-start: 8rem;
+  }
+
+  .intro {
+    padding: 0 0.5rem;
+  }
+
+  .project-card {
+    padding: 1rem;
+    max-width: 100%;
+  }
+
+  #top-nav ul {
+    gap: 1.5rem;
+    font-size: 0.6em;
+  }
+
+  .nav-menu {
+    max-height: 10vh;
+  }
 }
