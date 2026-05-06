@@ -416,6 +416,15 @@ body {
   transition: background 0.5s ease;
 }
 
+.scene3__more-trash {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
 #scene3__depth1 {
   background: linear-gradient(to bottom, #98e9f4, #005577);
 }
@@ -573,4 +582,4 @@ body {
 
 .blur {
   filter: blur(4px);
-}/*# sourceMappingURL=main.css.map */
+}
