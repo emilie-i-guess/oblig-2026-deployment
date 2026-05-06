@@ -1,18 +1,18 @@
 @import url('https://fonts.googleapis.com/css2?family=Barriecito&family=Quicksand:wght@300..700&display=swap');
 
-// VARIABLES
+// VARIABLES — sized as cqw so everything scales with the poster container
 
 $font-weight-default: 600;
-$font-weight-bold: 700;
-$font-style-default: normal;
+$font-weight-bold:    700;
+$font-style-default:  normal;
 
-$font-size-small: clamp(0.25rem, 0.5vw, 0.75rem);
-$font-size-base: clamp(0.15rem, 0.5rem, 1.5rem);
-$font-size-large: clamp(0.25rem, 1vw, 1rem);
-$font-size-h1: clamp(2rem, 2.75rem, 3.5rem);
+$font-size-small: 1.1cqw;
+$font-size-base:  1.5cqw;
+$font-size-large: 2.2cqw;
+$font-size-h1:    6cqw;
 
-$card-width: 20%;
-$card-font-size: clamp(0.5rem, 1rem, 3rem);
+$card-width:     20%;
+$card-font-size: 1.2cqw;
 
 
 // GLOBAL STYLES
@@ -21,7 +21,7 @@ $card-font-size: clamp(0.5rem, 1rem, 3rem);
   font-family: "Quicksand", sans-serif;
   font-optical-sizing: auto;
   font-style: $font-style-default;
-  font-size: $font-size-base;
+  font-size: 16px; 
 }
 
 .bold {
@@ -30,19 +30,23 @@ $card-font-size: clamp(0.5rem, 1rem, 3rem);
 }
 
 h2 {
-  font-size: clamp(0.7rem, 1.2rem, 3.5rem);
+  font-size: 2.2cqw;
 }
 
+// Establish the container context — all descendants can now use cqw
 #poster-container {
   position: relative;
   z-index: 1;
+  container-type: inline-size;
 
   > * {
     padding: 0;
   }
 }
 
-// Scalable background
+
+// BACKGROUND LAYERS 
+
 .bg-svg {
   position: absolute;
   z-index: -2;
@@ -95,7 +99,6 @@ h2 {
 }
 
 
-// TYPOGRAPHY
 
 .main-title {
   font-family: "Barriecito", system-ui;
@@ -103,7 +106,7 @@ h2 {
   font-style: $font-style-default;
   font-size: $font-size-h1;
   color: blue;
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.75cqw;
   z-index: 2;
 }
 
@@ -117,9 +120,10 @@ h2 {
 }
 
 .section {
-  margin: 0.5rem 0;
-  max-width: 500px;
+  margin: 0.75cqw 0;
+  max-width: 80cqw;
 }
+
 
 // CONTENT FLOW
 
@@ -127,10 +131,11 @@ h2 {
   display: flex;
   flex-direction: row;
   text-align: left;
-  max-width: 300px;
+  max-width: 48cqw;
   z-index: 2;
   gap: 35%;
   margin: 2%;
+  font-size: $font-size-base;
 }
 
 .floating-right {
@@ -144,13 +149,20 @@ h2 {
   display: flex;
   flex-direction: row;
   position: absolute;
-  top: 40%;
+  top: 45%;
+  font-size: $font-size-base;
 }
 
 .floating-left-group {
   display: flex;
   flex-direction: row;
   gap: 0;
+}
+
+// Scale the inline bouncing-gas SVG with the container
+.floating-left-group svg {
+  width: 18cqw;
+  height: auto;
 }
 
 .general-text {
@@ -160,33 +172,34 @@ h2 {
 .info-table {
   background-image: url(../img/flamme.svg);
   background-repeat: no-repeat;
-  background-size: 40px;
-  background-position: 50px 20px;
+  background-size: 6.5cqw;
+  background-position: 8cqw 3cqw;
   font-size: $font-size-small;
   font-style: italic;
-  max-height: 70%;
+  max-height: 100%;
   position: absolute;
-  top: 20%;
-  left: 125%;
+  top: -16%;
+  left: 180%;
   display: flex;
   flex-direction: row;
+  gap: 5cqw;
 
   &:hover {
     animation: zoom 2s ease-in;
   }
 }
 
+.not-renewable, .renewable {
+  text-align: center;
+}
+
 @keyframes zoom {
-  from {
-    background-size: 40px;
-  }
-  to {
-    background-size: 60px;
-  }
+  from { background-size: 6.5cqw; }
+  to   { background-size: 9.5cqw; }
 }
 
 .shake {
-  max-width: 40px;
+  max-width: 6.5cqw;
 
   &:hover {
     animation: shake 0.4s;
@@ -194,20 +207,20 @@ h2 {
 }
 
 @keyframes shake {
-  0% { transform: translate(0, 0); }
-  25% { transform: translate(2px, -2px); }
-  50% { transform: translate(-2px, 2px); }
-  75% { transform: translate(1px, -1px); }
+  0%   { transform: translate(0, 0); }
+  25%  { transform: translate(0.3cqw, -0.3cqw); }
+  50%  { transform: translate(-0.3cqw, 0.3cqw); }
+  75%  { transform: translate(0.15cqw, -0.15cqw); }
   100% { transform: translate(0, 0); }
 }
 
 
-// Infographic/ card section
+// INFOGRAPHIC / CARD SECTION
 
 .infographic {
   width: 100%;
   min-height: 100vh;
-  padding: 2rem;
+  padding: 3cqw;
   overflow: hidden;
   object-fit: contain;
 }
@@ -215,7 +228,7 @@ h2 {
 .card {
   position: absolute;
   width: $card-width;
-  padding: 1rem;
+  padding: 1.5cqw;
   text-align: center;
   z-index: 2;
   font-size: $card-font-size;
@@ -225,21 +238,32 @@ h2 {
 }
 
 .hot-days_text { top: 63%; left: 30%; }
-.weather_text { top: 85%; left: 20%; }
-.food_text { top: 61%; right: 4%; }
-.money_text { top: 85%; right: 20%; }
-.nature_text { top: 58%; right: 25%; }
-.health_text { top: 74%; right: 4%; }
-.water_text { top: 71%; left: 2%; }
+.weather_text  { top: 85%; left: 20%; }
+.food_text     { top: 61%; right: 4%; }
+.money_text    { top: 85%; right: 20%; }
+.nature_text   { top: 58%; right: 25%; }
+.health_text   { top: 74%; right: 4%; }
+.water_text    { top: 71%; left: 2%; }
 
 .animated-cards img {
   max-width: 50%;
 }
 
-.sky { top: 85%; left: 2%; }
-.sun { top: 75%; left: 23%; }
-.money { top: 80%; left: 40%; }
+.sky    { top: 85%; left: 2%;  }
+.sun    { top: 75%; left: 23%; }
+.money  { top: 80%; left: 40%; }
 .bubble { top: 69%; right: 20%; }
+
+// Scale inline SVGs with the container
+.card.sun svg {
+  width: 7cqw;
+  height: 7cqw;
+}
+
+.card.money svg {
+  width: 40cqw;
+  height: auto;
+}
 
 .earth {
   top: 70%;
@@ -252,9 +276,9 @@ h2 {
 }
 
 @keyframes kloden {
-  0% { transform: rotate(0deg); }
-  25% { transform: rotate(90deg); }
-  50% { transform: rotate(180deg); }
-  75% { transform: rotate(270deg); }
+  0%   { transform: rotate(0deg); }
+  25%  { transform: rotate(90deg); }
+  50%  { transform: rotate(180deg); }
+  75%  { transform: rotate(270deg); }
   100% { transform: rotate(360deg); }
 }

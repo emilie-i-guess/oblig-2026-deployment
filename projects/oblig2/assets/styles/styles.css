@@ -3,21 +3,22 @@
   font-family: "Quicksand", sans-serif;
   font-optical-sizing: auto;
   font-style: normal;
-  font-size: 0.5rem;
+  font-size: 16px;
 }
 
 .bold {
   font-weight: 700;
-  font-size: clamp(0.25rem, 1vw, 1rem);
+  font-size: 2.2cqw;
 }
 
 h2 {
-  font-size: 1.2rem;
+  font-size: 2.2cqw;
 }
 
 #poster-container {
   position: relative;
   z-index: 1;
+  container-type: inline-size;
 }
 #poster-container > * {
   padding: 0;
@@ -79,9 +80,9 @@ h2 {
   font-family: "Barriecito", system-ui;
   font-weight: 700;
   font-style: normal;
-  font-size: 2.75rem;
+  font-size: 6cqw;
   color: blue;
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.75cqw;
   z-index: 2;
 }
 
@@ -90,23 +91,24 @@ h2 {
 }
 
 .intro-text {
-  font-size: 1rem;
+  font-size: 1.2cqw;
   font-style: italic;
 }
 
 .section {
-  margin: 0.5rem 0;
-  max-width: 500px;
+  margin: 0.75cqw 0;
+  max-width: 80cqw;
 }
 
 .top-half {
   display: flex;
   flex-direction: row;
   text-align: left;
-  max-width: 300px;
+  max-width: 48cqw;
   z-index: 2;
   gap: 35%;
   margin: 2%;
+  font-size: 1.5cqw;
 }
 
 .floating-right {
@@ -120,13 +122,19 @@ h2 {
   display: flex;
   flex-direction: row;
   position: absolute;
-  top: 40%;
+  top: 45%;
+  font-size: 1.5cqw;
 }
 
 .floating-left-group {
   display: flex;
   flex-direction: row;
   gap: 0;
+}
+
+.floating-left-group svg {
+  width: 18cqw;
+  height: auto;
 }
 
 .general-text {
@@ -136,31 +144,36 @@ h2 {
 .info-table {
   background-image: url(../img/flamme.svg);
   background-repeat: no-repeat;
-  background-size: 40px;
-  background-position: 50px 20px;
-  font-size: clamp(0.25rem, 0.5vw, 0.75rem);
+  background-size: 6.5cqw;
+  background-position: 8cqw 3cqw;
+  font-size: 1.1cqw;
   font-style: italic;
-  max-height: 70%;
+  max-height: 100%;
   position: absolute;
-  top: 20%;
-  left: 125%;
+  top: -16%;
+  left: 180%;
   display: flex;
   flex-direction: row;
+  gap: 5cqw;
 }
 .info-table:hover {
   animation: zoom 2s ease-in;
 }
 
+.not-renewable, .renewable {
+  text-align: center;
+}
+
 @keyframes zoom {
   from {
-    background-size: 40px;
+    background-size: 6.5cqw;
   }
   to {
-    background-size: 60px;
+    background-size: 9.5cqw;
   }
 }
 .shake {
-  max-width: 40px;
+  max-width: 6.5cqw;
 }
 .shake:hover {
   animation: shake 0.4s;
@@ -171,13 +184,13 @@ h2 {
     transform: translate(0, 0);
   }
   25% {
-    transform: translate(2px, -2px);
+    transform: translate(0.3cqw, -0.3cqw);
   }
   50% {
-    transform: translate(-2px, 2px);
+    transform: translate(-0.3cqw, 0.3cqw);
   }
   75% {
-    transform: translate(1px, -1px);
+    transform: translate(0.15cqw, -0.15cqw);
   }
   100% {
     transform: translate(0, 0);
@@ -186,7 +199,7 @@ h2 {
 .infographic {
   width: 100%;
   min-height: 100vh;
-  padding: 2rem;
+  padding: 3cqw;
   overflow: hidden;
   -o-object-fit: contain;
      object-fit: contain;
@@ -195,10 +208,10 @@ h2 {
 .card {
   position: absolute;
   width: 20%;
-  padding: 1rem;
+  padding: 1.5cqw;
   text-align: center;
   z-index: 2;
-  font-size: 1rem;
+  font-size: 1.2cqw;
   aspect-ratio: 3/4;
   -o-object-fit: contain;
      object-fit: contain;
@@ -262,6 +275,16 @@ h2 {
 .bubble {
   top: 69%;
   right: 20%;
+}
+
+.card.sun svg {
+  width: 7cqw;
+  height: 7cqw;
+}
+
+.card.money svg {
+  width: 40cqw;
+  height: auto;
 }
 
 .earth {
