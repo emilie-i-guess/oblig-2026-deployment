@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../assets/styles/main.css">
+    <title>Project 1</title>   
+</head>
+<body>
+    <div class="nav-menu">
+        <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        <nav id="top-nav">
+            <ul>
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="../projects/oblig1/index.html">Dapper Gramophone</a></li>
+                <li><a href="../projects/oblig2/index.html">The Web and Our Planet</a></li>
+                <li><a href="../projects/oblig3/index.html">Just A Bottle</a></li>
+                <li><a href="../about.html">About</a></li>
+            </ul>
+        </nav>
+    </div>
+    <h1>Project 1: Dapper Gramophone &mdash; Responsive Product Website</h1>
+    <div>
+        <section>
+            <h2>Description</h2>
+            <p>
+              This project is a responsive product landing page for a vintage-style gramophone, designed with a focus on modern CSS methodologies and fluid layouts. 
+              The goal was to capture the aesthetic of the 1920s through deliberate choices in typography, imagery, and copywriting, while maintaining a clean and professional technical execution.          
+            </p>
+            <p>
+              The design utilizes a high-contrast palette—black text on a white background—to ensure excellent readability. A clear visual hierarchy is established using the Limelight font for headers and the "buy" button, while IM Fell DW Pica is used for body text to maintain the era-appropriate feel.
+            </p>
+        </section>
+
+        <section>
+            <h2>Requirements</h2>
+             <p>
+              To meet the technical criteria for modern web development and intrinsic responsiveness, the following methods were implemented:
+            </p>
+            <ul>
+              <li><strong>BEM Methodology:</strong> Used Block, Element, Modifier naming conventions (e.g., .hero and .hero__text) to ensure the (S)CSS remains modular and easy to navigate.</li>
+              <li><strong>Responsiveness without Media Queries:</strong>
+                Instead of using fixed breakpoints, the site relies on flexbox and grid to allow the content to adapt naturally. By using viewport units (vw, vh) and percentage-based widths, the layout scales dynamically to any screen size.
+              </li>
+              <li><strong>Layout Patterns:</strong>
+                <ul>
+                  <li><strong>Cover:</strong>
+                    Applied to the hero section using min-block-size: 80vh to ensure the product image and title always fill the screen effectively.
+                  </li>
+                  <li><strong>Stack:</strong>
+                    Used in the features section with CSS Grid to organize items into a flexible three-column layout.
+                  </li>
+                </ul>
+              </li>
+              <li><strong>Logical Properties:</strong>
+                Implemented properties like margin-block-start and margin-block-end instead of margin-top/bottom to make the codebase more globally accessible and adaptable to different writing modes.
+              </li>
+              <li><strong>Axioms:</strong>
+                Set consistent constraints, such as a 100% max-width for the header and footer, to ensure predictable behavior across all devices.
+              </li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Reflections</h2>
+            <p>
+              This project served as a valuable exercise in building "intrinsically responsive" websites. 
+              Moving away from traditional media queries forced me to rely on the inherent flexibility of CSS Grid and Flexbox, resulting in a more robust and fluid user experience.
+            </p>
+            <p>
+              I found that using Logical Properties is a small but powerful shift in mindset that prepares a project for internationalization. 
+              While this specific project did not require the use of Modifiers within the BEM system, the structural clarity provided by Blocks and Elements made the styling process significantly more organized. 
+              Balancing the 1920s vintage aesthetic with modern coding standards was a rewarding challenge that highlighted the importance of choosing the right tools for both design and performance.
+            </p>
+        </section>
+        <a href="../projects/oblig1/index.html" class="project-link">OPEN PROJECT</a>
+    </div>
+    <div class="footer">
+        <footer>
+            <p>This portfolio website was created as a part of the <strong>IDG1293 Advanced CSS</strong> course at NTNU Gjøvik.</p>
+        </footer>
+    </div>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../assets/styles/main.css">
+    <title>Project 2</title>
+</head>
+<body>
+    <div class="nav-menu">
+        <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        <nav id="top-nav">
+            <ul>
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="../projects/oblig1/index.html">Dapper Gramophone</a></li>
+                <li><a href="../projects/oblig2/index.html">The Web and Our Planet</a></li>
+                <li><a href="../projects/oblig3/index.html">Just A Bottle</a></li>
+                <li><a href="../about.html">About</a></li>
+            </ul>
+        </nav>
+    </div>
+    <h1>Project 2: The Web and Our Planet &mdash; Animated Interactive Poster</h1>
+    <div>
+        <section>
+            <h2>Description</h2>
+            <p>
+              This project involves the creation of a dynamic, interactive web poster based on
+              <a href="https://www.ntnu.no/documents/10401/0/web_poster1.pdf/ef46a3c3-6a8a-1c59-1f3a-d3f73713ec17?t=1695296028666">
+                <strong>"Webben og planeten vår"</strong></a> ("The Web and Our Planet").
+              The goal was to translate a static graphic design into a responsive digital format that maintains its aesthetic integrity across different screen sizes. 
+              By utilizing a blend of SVG illustrations and advanced CSS techniques, the poster is transformed from a flat image into a living document that reacts to the user's viewport.
+            </p> 
+        </section>
+
+        <section>
+            <h2>Requirements</h2>
+            <p>
+              To demonstrate a comprehensive understanding of front-end styling and vector graphics, the following technical requirements were implemented:
+            </p>
+            <ul>
+              <li><strong>Advanced Animations:</strong>
+                A 50/50 mix of SMIL (Synchronized Multimedia Integration Language) for SVG-native movement and CSS Keyframes for layout-driven animations.
+              </li>
+              <li><strong>CSS Drawing & SVGs:</strong>
+                Integration of scalable vector graphics to ensure all visual elements remain crisp and high-quality regardless of the zoom level or screen resolution.
+              </li>
+              <li><strong>Fluid Typography & Modular Scales:</strong>
+                Implementation of the clamp() function and SCSS variables to create a mathematical relationship between screen width and font size, aiming for a harmonious text flow.
+              </li>
+              <li><strong>Aspect Ratio Preservation:</strong>
+                Using CSS properties to ensure the poster maintains its specific proportions (preserving the "poster look") even when the "Toggle Fullscreen" mode is activated.
+              </li>
+              <li><strong>SCSS Architecture:</strong>
+                Use of SASS for better code organization, leveraging variables and nesting to maintain a DRY (Don't Repeat Yourself) and scalable stylesheet.
+              </li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Reflections</h2>
+            <p>
+              This project represents a significant personal milestone in my learning path. Having misunderstood the initial brief, I treated this second iteration as an opportunity to deep-dive into the complexities of responsive design.
+            </p>
+            <p>
+              While I am proud of the animation mix and the cleaner SCSS structure, the project provided a valuable lesson in the limitations of Fluid Typography and scalability. 
+              I found that clamp() did not scale as aggressively as I intended for very large displays, leaving text smaller than desired in fullscreen mode. 
+              I also experienced that the elements fell more into place on a smaller screen size and therefore looked true to the original poster, but were unfortunately shifted around on the larger one.
+              Quite a challenge!
+            </p>
+        </section>
+        
+          <a href="../projects/oblig2/index.html" class="project-link">OPEN PROJECT</a>
+    </div>
+    <div class="footer">
+        <footer>
+            <p>This portfolio website was created as a part of the <strong>IDG1293 Advanced CSS</strong> course at NTNU Gjøvik.</p>
+        </footer>
+    </div>
+</body>
+</html>
