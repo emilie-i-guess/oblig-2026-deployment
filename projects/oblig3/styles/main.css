@@ -310,6 +310,7 @@ body {
   font-size: clamp(2rem, 1.8158rem + 0.8421vw, 2.5rem);
   margin-top: 2rem;
   color: #0077b6;
+  text-align: center;
 }
 
 /* SCENE 1 */
@@ -444,7 +445,7 @@ body {
   background: linear-gradient(to bottom, #003344, #000a13);
 }
 
-#depth__bubble {
+#depth__bubble_1, #depth__bubble_2, #depth__bubble_3, #depth__bubble_4, #depth__bubble_5, #depth__bubble_6, #depth__bubble_7, #depth__bubble_8 {
   width: 100%;
   height: auto;
 }
@@ -589,4 +590,4 @@ body {
 
 .blur {
   filter: blur(4px);
-}
+}/*# sourceMappingURL=main.css.map */
