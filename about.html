@@ -1,1 +1,72 @@
-<!-- Overall portfolio reflection, and explaining design decisions and theory-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="assets/styles/main.css">
+    <title>About</title>   
+</head>
+<body>
+    <div class="nav-menu">
+        <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        <nav id="top-nav">
+            <ul>
+                <li><a href="./index.html">Home</a></li>
+                <li><a href="./projects/oblig1/index.html">Dapper Gramophone</a></li>
+                <li><a href="./projects/oblig2/index.html">The Web and Our Planet</a></li>
+                <li><a href="./projects/oblig3/index.html">Just A Bottle</a></li>
+                <li><a href="./about.html">About</a></li>
+            </ul>
+        </nav>
+    </div>
+    <div class="about-content">
+        <h1>About This Portfolio</h1>
+        <section class="about-section">
+            <h2>Overview</h2>
+            <p>This portfolio was built as the final deliverable for IDG1293 Advanced CSS. It brings together three projects made over the spring semesters 2025-26, each with a different creative brief and technical focus. Across all of them I tried to push CSS beyond the basics, by using it not just to style things, but to handle layout logic, motion, and scalability in ways that don't depend on JavaScript where CSS alone can do the job.</p>
+        </section>
+
+        <section class="about-section">
+            <h2>Design Philosophy</h2>
+            <p>The thread running through all three projects is a preference for <em>intrinsic</em> design, by letting the content and the viewport figure out the layout rather than prescribing exact breakpoints. Although some media queries were used, I tried to lean on fluid units, <code>clamp()</code>, and <code>auto-fit</code> grids that collapse naturally. The goal was CSS that works across any screen size without needing to be told the screen size.</p>
+            <p>I also tried to be deliberate about using logical properties (<code>inline-size</code>, <code>block-size</code>, <code>margin-block-end</code>) over physical ones. It's a small habit to build but it reflects how the web actually works; not just left-to-right, top-to-bottom.</p>
+        </section>
+
+        <section class="about-section">
+            <h2>Project 1 — Dapper Gramophone</h2>
+            <p>This was a fictional record shop landing page, and the main challenge was building a fully responsive layout with no media queries. The product grid uses <code>repeat(auto-fit, minmax(min(100%, 18rem), 1fr))</code>, which automatically collapses from three columns to one as the viewport shrinks. The <code>min(100%, 18rem)</code> prevents overflow on very small screens without a single breakpoint.</p>
+            <p>Typography throughout is fluid using <code>clamp()</code>, so headings and body text scale smoothly rather than jumping at fixed widths. BEM naming (<code>.review</code>, <code>.hero__text</code>, etc.) kept the SCSS organised and the component styles self-contained across the partial files.</p>
+        </section>
+
+        <section class="about-section">
+            <h2>Project 2 — The Web and Our Planet</h2>
+            <p>This project is an infographic poster about the environmental cost of the internet. The design challenge here was scalability: the poster needed to look identical whether it was displayed in a small browser window or stretched to full screen. The solution was container queries. By setting <code>container-type: inline-size</code> on the poster wrapper and using <code>cqw</code> units for all font sizes, padding, and SVG dimensions, every element scales proportionally with the poster container rather than the viewport. Toggling fullscreen just resizes the container, and everything inside follows.</p>
+        </section>
+
+        <section class="about-section">
+            <h2>Project 3 — Just A Bottle</h2>
+            <p>This is a scrollytelling page following a plastic bottle's journey from the beach to the ocean. It was the most technically demanding project, combining GSAP ScrollTrigger animations, dynamically generated SVG trash via JavaScript, and layered depth scenes that needed precise z-index and overflow control.</p>
+            <p>The main design decision in scene 3 was to simulate depth by increasing trash density with each layer; depth 1 has 150 pieces, depth 2 has 300, depth 3 has 450. This creates a sense of accumulation and scale without any actual 3D. Getting the SVG <code>overflow: hidden</code> right on both the trash SVGs and their containers was critical so that trash stayed within its depth layer and didn't bleed into earlier scenes or cover the fact boxes.</p>
+        </section>
+
+        <section class="about-section">
+            <h2>Portfolio Wrapper</h2>
+            <p>The portfolio wrapper itself uses the same intrinsic layout principles. The navigation is a full-width bar using <code>left: 0; right: 0</code> on the positioned element instead of <code>width: 100%</code>, which avoids the classic "padding widens the element past the viewport" bug. On mobile it collapses to a hamburger menu driven by a single class toggle and a <code>max-height</code> transition, using CSS and JavaScript.</p>
+        </section>
+
+        <section class="about-section">
+            <h2>Reflections</h2>
+            <p>The biggest shift in thinking this semester was moving from "how do I make this fit at 375px and 1440px" to "how do I make this fit everywhere at once." Intrinsic CSS and container queries are genuinely more resilient than media-query-heavy approaches, and writing them forces you to think about relationships between elements rather than absolute sizes.</p>
+        </section>
+    </div>
+    <div class="footer">
+        <footer>
+            <p>This portfolio website was created as a part of the <strong>IDG1293 Advanced CSS</strong> course at NTNU Gjøvik.</p>
+        </footer>
+    </div>
+</body>
+</html>
