@@ -73,6 +73,10 @@ li {
   list-style: none;
 }
 
+#top-nav a:link, #top-nav a:visited, #top-nav a:hover, #top-nav a:active {
+  color: white;
+}
+
 .fade-in {
   opacity: 0;
   transform: translateY(20px);
@@ -133,9 +137,14 @@ li {
   background: #701AC0;
 }
 .project-card.active .content {
+  max-height: -moz-max-content;
   max-height: max-content;
   opacity: 1;
   padding-block-start: 1rem;
+}
+
+.content a:not(.project-link):link, .content a:not(.project-link):visited, .content a:not(.project-link):hover, .content a:not(.project-link):active {
+  color: #232323;
 }
 
 /* Hide content as default */
@@ -149,18 +158,19 @@ li {
 /* Button */
 .project-link {
   display: block;
+  width: -moz-fit-content;
   width: fit-content;
   margin-inline: auto;
   margin-block-start: 10px;
   margin-block-end: 20px;
   padding: 10px 20px;
-  background: #333;
+  background: #232323;
   color: white;
   text-decoration: none;
   border-radius: 5px;
 }
 .project-link:hover {
-  background: #424242;
+  background: #333;
 }
 
 /* About page */
@@ -293,6 +303,4 @@ li {
   #top-nav ul {
     font-size: 0.6em;
   }
-}
-
-/*# sourceMappingURL=main.css.map */
+}/*# sourceMappingURL=main.css.map */
