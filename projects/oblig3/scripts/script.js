@@ -138,6 +138,7 @@ function showSparkle(trashId, sparkleId) {
 
 
 // Popup message after all rubbish is removed
+const trashCounter = document.getElementById('trash-counter');
 const trashItems = document.querySelectorAll('.rubbish');
 const totalTrash = trashItems.length;
 let trashRemoved = 0;
@@ -150,9 +151,11 @@ trashItems.forEach(item => {
     setTimeout(() => {
       item.style.display = 'none';
       trashRemoved++;
+      trashCounter.textContent = `${trashRemoved} / ${totalTrash} pieces removed`;
 
       // Check that everything is removed
       if (trashRemoved === totalTrash) {
+        trashCounter.classList.add('complete');
         document.getElementById('congrats');
         congrats.style.display = 'block';
         congrats.classList.add('spin');
