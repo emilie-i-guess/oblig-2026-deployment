@@ -133,7 +133,6 @@ li {
   background: #701AC0;
 }
 .project-card.active .content {
-  max-height: -moz-max-content;
   max-height: max-content;
   opacity: 1;
   padding-block-start: 1rem;
@@ -149,7 +148,9 @@ li {
 
 /* Button */
 .project-link {
-  display: inline-block;
+  display: block;
+  width: fit-content;
+  margin-inline: auto;
   margin-block-start: 10px;
   margin-block-end: 20px;
   padding: 10px 20px;
@@ -169,6 +170,10 @@ li {
   text-align: left;
   font-size: clamp(1rem, 2vw, 1.2rem);
   line-height: 1.7;
+}
+.about-content h1 {
+  font-size: clamp(2rem, 5vw, 3rem);
+  margin-block-end: 3rem;
 }
 
 .about-section {
@@ -288,4 +293,6 @@ li {
   #top-nav ul {
     font-size: 0.6em;
   }
-}/*# sourceMappingURL=main.css.map */
+}
+
+/*# sourceMappingURL=main.css.map */
