@@ -23,59 +23,65 @@
             </ul>
         </nav>
     </div>
-    <h1>Project 1: Dapper Gramophone &mdash; Responsive Product Website</h1>
-    <div>
-        <section>
+    <div class="about-content">
+        <h1>Dapper Gramophone &mdash; Responsive Product Website</h1>
+        <section class="about-section">
             <h2>Description</h2>
             <p>
-              This project is a responsive product landing page for a vintage-style gramophone, designed with a focus on modern CSS methodologies and fluid layouts. 
-              The goal was to capture the aesthetic of the 1920s through deliberate choices in typography, imagery, and copywriting, while maintaining a clean and professional technical execution.          
-            </p>
-            <p>
-              The design utilizes a high-contrast palette—black text on a white background—to ensure excellent readability. A clear visual hierarchy is established using the Limelight font for headers and the "buy" button, while IM Fell DW Pica is used for body text to maintain the era-appropriate feel.
+              Dapper Gramophone is a responsive product landing page for a fictional vintage gramophone shop. The design draws on 1920s aesthetics through deliberate typographic and colour choices, while the underlying CSS relies entirely on modern, intrinsically responsive techniques. No media queries were used anywhere in the project.
             </p>
         </section>
 
-        <section>
-            <h2>Requirements</h2>
-             <p>
-              To meet the technical criteria for modern web development and intrinsic responsiveness, the following methods were implemented:
+        <section class="about-section">
+            <h2>BEM Methodology</h2>
+            <p>
+              The project uses BEM throughout. The main blocks are <code>.header</code>, <code>.hero</code>, <code>.features</code>, <code>.reviews</code>, and <code>.footer</code>, each representing a self-contained section of the page with its own SCSS partial. Elements are named with double underscores: <code>.header__nav</code>, <code>.header__list</code>, <code>.header__item</code>, <code>.header__link</code>, <code>.hero__text</code>, and <code>.feature__item</code>. No modifiers were needed in this project because each block only exists in one visual state. Structuring components this way meant each block's styles were fully isolated, and changing <code>.reviews</code> could never accidentally affect <code>.hero</code>, which made iterating on individual sections much safer and quicker.
+            </p>
+        </section>
+
+        <section class="about-section">
+            <h2>Stack and Cover Layouts</h2>
+            <p>
+              The <strong>Cover</strong> pattern is applied to the hero section. <code>min-block-size: clamp(30vh, 60vw, 80vh)</code> ensures the gramophone image always fills a meaningful portion of the screen regardless of viewport width, and the <code>.hero__text</code> overlay is positioned within a flex container so it stays readable at any size. This pattern was chosen because it communicates the product visually before any text is read.
+            </p>
+            <p>
+              The <strong>Stack</strong> pattern is used in the features section via CSS Grid: <code>repeat(auto-fit, minmax(min(100%, 18rem), 1fr))</code>. This creates a three-column layout on wide screens that collapses naturally to a single column on small screens without a single breakpoint. Using <code>auto-fit</code> instead of a fixed column count makes the grid self-maintaining, and adding or removing a feature card never breaks the layout.
+            </p>
+        </section>
+
+        <section class="about-section">
+            <h2>SASS File Structure</h2>
+            <p>
+              The SCSS follows a layered folder structure with five directories, each with an <code>_index.scss</code> that uses <code>@forward</code> to expose its partials:
             </p>
             <ul>
-              <li><strong>BEM Methodology:</strong> Used Block, Element, Modifier naming conventions (e.g., .hero and .hero__text) to ensure the (S)CSS remains modular and easy to navigate.</li>
-              <li><strong>Responsiveness without Media Queries:</strong>
-                Instead of using fixed breakpoints, the site relies on flexbox and grid to allow the content to adapt naturally. By using viewport units (vw, vh) and percentage-based widths, the layout scales dynamically to any screen size.
-              </li>
-              <li><strong>Layout Patterns:</strong>
-                <ul>
-                  <li><strong>Cover:</strong>
-                    Applied to the hero section using min-block-size: 80vh to ensure the product image and title always fill the screen effectively.
-                  </li>
-                  <li><strong>Stack:</strong>
-                    Used in the features section with CSS Grid to organize items into a flexible three-column layout.
-                  </li>
-                </ul>
-              </li>
-              <li><strong>Logical Properties:</strong>
-                Implemented properties like margin-block-start and margin-block-end instead of margin-top/bottom to make the codebase more globally accessible and adaptable to different writing modes.
-              </li>
-              <li><strong>Axioms:</strong>
-                Set consistent constraints, such as a 100% max-width for the header and footer, to ensure predictable behavior across all devices.
-              </li>
+              <li><strong>base/</strong> — global variables, design tokens, and a reset. Keeping tokens here means colours and fonts only need to change in one place.</li>
+              <li><strong>layout/</strong> — <code>_hero.scss</code> and <code>_grid.scss</code> handle page-level structure. Layout concerns are deliberately separated from component appearance.</li>
+              <li><strong>components/</strong> — <code>_buttons.scss</code>, <code>_card.scss</code>, and <code>_reviews.scss</code> hold reusable UI pieces. Each file maps directly to a BEM block.</li>
+              <li><strong>pages/</strong> — <code>_about.scss</code> contains styles only relevant to the about page, preventing them from polluting the global scope.</li>
+              <li><strong>utilities/</strong> — <code>_helper.scss</code> holds single-purpose classes like <code>.italic</code> and <code>.big</code>.</li>
             </ul>
+            <p>
+              <code>main.scss</code> is the single entry point, importing all five <code>_index.scss</code> files in dependency order. This structure means new components can be added in isolation without touching existing files.
+            </p>
         </section>
 
-        <section>
-            <h2>Reflections</h2>
-            <p>
-              This project served as a valuable exercise in building "intrinsically responsive" websites. 
-              Moving away from traditional media queries forced me to rely on the inherent flexibility of CSS Grid and Flexbox, resulting in a more robust and fluid user experience.
-            </p>
-            <p>
-              I found that using Logical Properties is a small but powerful shift in mindset that prepares a project for internationalization. 
-              While this specific project did not require the use of Modifiers within the BEM system, the structural clarity provided by Blocks and Elements made the styling process significantly more organized. 
-              Balancing the 1920s vintage aesthetic with modern coding standards was a rewarding challenge that highlighted the importance of choosing the right tools for both design and performance.
-            </p>
+        <section class="about-section">
+            <h2>Design Decisions</h2>
+            <ul>
+              <li>
+                <strong>Visual Hierarchy:</strong> Two typefaces create an immediate contrast — Limelight (Art Deco geometric) for all headings and the buy button, IM Fell DW Pica (period-appropriate serif) for body copy. The high-contrast black-on-white palette keeps text legible at every size. Generous padding (<code>3vw</code>–<code>5vw</code>) on section containers ensures breathing room that scales with the screen rather than feeling cramped or wasteful at either extreme.
+              </li>
+              <li>
+                <strong>Consistency via Axioms:</strong> A universal selector reset in <code>_reset.scss</code> (<code>* { margin: auto; text-align: center; }</code>) establishes a baseline that every element inherits, so the default behaviour is centred and margin-balanced. Shared variables in <code>_global.scss</code> — <code>$background-color</code>, <code>$review-color</code>, <code>$box-shadow</code> are reused across components, meaning the visual language stays coherent even as the project grows. The same <code>8px</code> border-radius and <code>2px black</code> border appear on <code>.hero__text</code>, <code>.feature__item</code>, and <code>.review</code>, which ties the components together without them looking identical.
+              </li>
+              <li>
+                <strong>Logical Properties:</strong> Physical properties (<code>margin-top</code>, <code>margin-bottom</code>, <code>width</code>, <code>height</code>) were replaced with their logical equivalents throughout: <code>margin-block-start</code>, <code>margin-block-end</code>, <code>max-inline-size</code>, and <code>min-block-size</code>. This was applied in <code>_hero.scss</code>, <code>_reviews.scss</code>, <code>_about.scss</code>, and the global base. The reasoning is that logical properties respect the document's writing mode, so the layout would adapt correctly for right-to-left or vertical scripts without any additional CSS.
+              </li>
+              <li>
+                <strong>Responsiveness without Media Queries:</strong> Three techniques do all the work. First, <code>clamp()</code> for fluid typography: <code>clamp(1rem, 3vw, 2rem)</code> on <code>.hero__text</code>, <code>clamp(0.9rem, 2.5vw, 1.2rem)</code> on reviews, and <code>clamp(1.25rem, 4vw, 1.75rem)</code> on the <code>.big</code> utility, all scaling smoothly between a minimum and maximum without snapping. Second, the auto-fit grid in <code>_grid.scss</code> with <code>min(100%, 18rem)</code> as the minimum track size prevents overflow on narrow viewports while filling available space on wide ones. Third, viewport-relative padding (<code>3vw</code>, <code>4vw</code>, <code>5vw</code>) keeps spacing proportional rather than fixed.
+              </li>
+            </ul>
         </section>
         <a href="../projects/oblig1/index.html" class="project-link">OPEN PROJECT</a>
     </div>

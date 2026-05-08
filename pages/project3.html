@@ -23,48 +23,48 @@
             </ul>
         </nav>
     </div>
-    <h1>Just A Bottle &mdash; A Scrollytelling</h1>
-    <div>
-        <section>
-            <h3>Description</h3>
+    <div class="about-content">
+        <h1>Just A Bottle &mdash; A Scrollytelling</h1>
+        <section class="about-section">
+            <h2>Description</h2>
             <p>
-              The goal of this project was to raise awareness about <strong>UN Sustainable Development Goal 14: Life Below Water</strong>. 
-              The project merges factual data regarding plastic pollution with a character-driven narrative, following two beachgoers as they undergo a mindset shift. 
-              By transforming static information into an immersive, scroll-based story, the project aims to bridge the gap between human behavior and its direct impact on marine ecosystems.
+              A scroll-driven story about <strong>SDG 14: Life Below Water</strong>, built collaboratively with Adrian Malvik and Marte Kaland. SDG 14 was chosen for its visual potential, since plastic pollution translates directly into compelling imagery. The narrative follows two beachgoers who dismiss a bottle, then guides the user through the ocean’s reality: pollution facts, three progressively darker underwater depth scenes, and finally an interactive cleanup game restoring a sense of agency.
             </p>
         </section>
 
-        <section>
-            <h3>Requirements</h3>
+        <section class="about-section">
+            <h2>Concept and Storyboarding</h2>
             <p>
-              To deliver a high-performance, narrative-driven experience, we utilized a modern tech stack focused on performance and fluid motion:
+              Our team brainstormed the arc — apathy → education → empathy → action — and sketched it as a storyboard before any code was written. Some key milestones were scene layout and SVG asset creation, and GSAP timeline wiring per scene. I was primarily responsible for drawing the storyboard, the click-to-clean mechanic and some character animations in Scene 4, the final words section using IntersectionObserver and the Scroll-to-Top functionality. Refinements were made post-submission to Scene 3 with trash generation logic for depth layers, a trash counter on Scene 4, and a colourful text animation on the intro title.
             </p>
+        </section>
+
+        <section class="about-section">
+            <h2>Animations and Scroll Interactions</h2>
+            <p>
+              GSAP ScrollTrigger drives all scene transitions. Four pinned timelines (<code>tl</code>–<code>tl4</code>) scrub animations to scroll position: characters walking, the bottle drifting away, underwater fauna entering, and the final depth zoom to 18× scale. CSS keyframes handle ambient motion: <code>wave</code> (scene 1), <code>float</code> (scene 2), <code>wiggle</code> (fin). IntersectionObserver has two roles: fading in the dynamically generated trash canvases when they enter the viewport, and triggering the final-words fade-in. Scene 3 trash is generated in JavaScript, with 150 × depth-number items per layer, and then given a continuous GSAP <code>stagger</code> drift to feel alive.
+            </p>
+        </section>
+
+        <section class="about-section">
+            <h2>SCSS and BEM Architecture</h2>
+            <p>
+              Styles are split across seven folders: <code>animations/</code>, <code>base/</code>, <code>components/</code>, <code>layout/</code>, <code>media-queries/</code>, and <code>utilities/</code>. Each folder has an <code>_index.scss</code> that forwards its partials to <code>main.scss</code>. BEM is applied throughout with blocks like <code>.scene1</code>, <code>.footer</code>, and <code>.fact-box</code> each map to their own partial, so scene-specific changes never bleed into other components. Fluid typography uses <code>clamp()</code> variables (<code>$step--2</code> to <code>$step-2</code>) from <code>_variables.scss</code>.
+            </p>
+        </section>
+
+        <section class="about-section">
+            <h2>Accessibility and Responsiveness</h2>
             <ul>
-              <li><strong>Advanced Animation (GSAP & ScrollTrigger):</strong>
-                Orchestrated complex scroll-based sequences and timelines to synchronize the narrative with the user’s movement.
-              </li>
-              <li><strong>Vector Graphics (SVG & Illustrator):</strong>
-                Developed custom vector assets and implemented animateTransform for lightweight, scalable motion.
-              </li>
-              <li><strong>Interactive Logic:</strong>
-                Used JavaScript and the IntersectionObserver API to handle scroll triggers and interactive gameplay elements.
-              </li>
-              <li><strong>Sustainability & Performance:</strong>
-                Applied Lazy Loading for assets and optimized HTML structure to reduce the page’s digital carbon footprint and improve load times.
-              </li>
+              <li><strong>Reduced motion:</strong> <code>_reduced-motion.scss</code> applies <code>animation: none; transition: none</code> to <code>.reduced-motion</code> elements. On page load, JS also removes SVG <code>animateTransform</code> elements if <code>prefers-reduced-motion</code> is set. The SDG 14 GIF is replaced with a static PNG via a <code>&lt;picture&gt;</code> element under the same condition.</li>
+              <li><strong>Responsiveness:</strong> Scene layouts are <code>100vh</code> tall and SVG-based, scaling naturally with the viewport. A mobile rotation hint prompts landscape viewing on small screens. Footer switches to <code>flex-direction: column</code> at 768px.</li>
             </ul>
         </section>
 
-        <section>
-            <h3>Reflections</h3>
+        <section class="about-section">
+            <h2>Collaboration and Challenges</h2>
             <p>
-              Working in a collaborative group setting with <strong>Adrian Malvik</strong> and <strong>Marte Kaland</strong> allowed me to focus on the intersection of UI/UX and interactive storytelling. 
-              I was specifically responsible for the final scene, where I developed a "click-to-clean" mechanic to give the user a sense of agency.
-            </p>
-            <p>
-              Post-project, I took the initiative to refine the experience further by optimizing the code for HTML validation and enhancing the realism of the environmental impact shown in Scene 3. 
-              This project deepened my proficiency with GSAP and reinforced the importance of performance-oriented web development—proving that even "heavy" animation sequences can be made sustainable through lazy loading and clean scripting. 
-              My main takeaway was how powerful a narrative can be when supported by smooth, intentional interactions.
+              GitHub were used throughout, with each team member working on separate scenes in separate branches before merging. The most significant technical challenge during refinement was Scene 3: dynamically generated SVG trash was overflowing its depth containers and bleeding into Scene 2, covering the fact boxes. The root cause was <code>overflow: visible</code> on the SVG elements, symbols designed at large internal coordinates painted well outside their declared bounds. The fix required <code>overflow: hidden</code> on both the trash SVGs and the depth containers, combined with explicit <code>z-index</code> layering (<code>z-index: 0</code> on trash, <code>z-index: 2</code> on <code>.fact-box</code>) to restore correct stacking order.
             </p>
         </section>
         <a href="../projects/oblig3/index.html" class="project-link">OPEN PROJECT</a>

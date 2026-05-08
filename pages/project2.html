@@ -23,57 +23,38 @@
             </ul>
         </nav>
     </div>
-    <h1>Project 2: The Web and Our Planet &mdash; Animated Interactive Poster</h1>
-    <div>
-        <section>
+    <div class="about-content">
+        <h1>The Web and Our Planet &mdash; Animated Interactive Poster</h1>
+        <section class="about-section">
             <h2>Description</h2>
             <p>
-              This project involves the creation of a dynamic, interactive web poster based on
-              <a href="https://www.ntnu.no/documents/10401/0/web_poster1.pdf/ef46a3c3-6a8a-1c59-1f3a-d3f73713ec17?t=1695296028666">
-                <strong>"Webben og planeten vår"</strong></a> ("The Web and Our Planet").
-              The goal was to translate a static graphic design into a responsive digital format that maintains its aesthetic integrity across different screen sizes. 
-              By utilizing a blend of SVG illustrations and advanced CSS techniques, the poster is transformed from a flat image into a living document that reacts to the user's viewport.
-            </p> 
+              A digital recreation of the NTNU poster <em>"Webben og planeten vår"</em>, interpreted as an animated infographic about the environmental cost of internet usage. The poster can be toggled between viewport-fit and fullscreen modes, with all content scaling proportionally in both states.
+            </p>
         </section>
 
-        <section>
-            <h2>Requirements</h2>
+        <section class="about-section">
+            <h2>Animations</h2>
             <p>
-              To demonstrate a comprehensive understanding of front-end styling and vector graphics, the following technical requirements were implemented:
+              Six animations run using a deliberate mix of SMIL and CSS. The greenhouse gas cloud bounces vertically via SMIL <code>&lt;animate&gt;</code> (targeting an SVG <code>y</code> attribute not reachable by CSS). The sun pulses in opacity with SMIL <code>&lt;animate&gt;</code>. Coins follow a bezier arc using SMIL <code>&lt;animateMotion&gt;</code> with <code>&lt;mpath&gt;</code> — the only way to animate an element along an arbitrary path. The earth rotates continuously using CSS <code>@keyframes</code>, preferred over SMIL for hardware-accelerated <code>transform</code>. Lightning and flame use CSS hover keyframes, keeping behaviour logic out of the SVG assets. Continuous animations (gas, sun, earth) guide the eye across all three content zones, and the hover animations reward interactions with the poster.
             </p>
+        </section>
+
+        <section class="about-section">
+            <h2>Responsiveness, SASS, and Fluid Typography</h2>
+            <p>
+              <code>clamp()</code> failed here because it scales relative to the viewport; when the poster container resizes on fullscreen toggle, the viewport dimensions do not change, so <code>vw</code>-based values stay frozen. The fix was <code>container-type: inline-size</code> on <code>#poster-container</code>, switching all font sizes, spacing, and SVG dimensions to <code>cqw</code> units. Font sizes follow a modular scale: <code>1.1cqw → 1.5cqw → 2.2cqw → 6cqw</code>, keeping proportions consistent at any container width. The SCSS uses a single file with variables at the top, and switching from <code>vw</code> to <code>cqw</code> only required updating those variable definitions.
+            </p>
+        </section>
+
+        <section class="about-section">
+            <h2>Design Decisions</h2>
             <ul>
-              <li><strong>Advanced Animations:</strong>
-                A 50/50 mix of SMIL (Synchronized Multimedia Integration Language) for SVG-native movement and CSS Keyframes for layout-driven animations.
-              </li>
-              <li><strong>CSS Drawing & SVGs:</strong>
-                Integration of scalable vector graphics to ensure all visual elements remain crisp and high-quality regardless of the zoom level or screen resolution.
-              </li>
-              <li><strong>Fluid Typography & Modular Scales:</strong>
-                Implementation of the clamp() function and SCSS variables to create a mathematical relationship between screen width and font size, aiming for a harmonious text flow.
-              </li>
-              <li><strong>Aspect Ratio Preservation:</strong>
-                Using CSS properties to ensure the poster maintains its specific proportions (preserving the "poster look") even when the "Toggle Fullscreen" mode is activated.
-              </li>
-              <li><strong>SCSS Architecture:</strong>
-                Use of SASS for better code organization, leveraging variables and nesting to maintain a DRY (Don't Repeat Yourself) and scalable stylesheet.
-              </li>
+              <li><strong>Visual hierarchy:</strong> The <code>6cqw</code> title anchors the poster, and passive looping animations distribute attention across content zones without competing.</li>
+              <li><strong>Accessibility:</strong> Some text contrast against the blue background could be stronger; the original palette was preserved for fidelity.</li>
+              <li><strong>Performance:</strong> All animated assets are SVG. CSS <code>transform</code> and <code>opacity</code> animations run on the compositor thread. No animation library was used, only native browser rendering.</li>
             </ul>
         </section>
-
-        <section>
-            <h2>Reflections</h2>
-            <p>
-              This project represents a significant personal milestone in my learning path. Having misunderstood the initial brief, I treated this second iteration as an opportunity to deep-dive into the complexities of responsive design.
-            </p>
-            <p>
-              While I am proud of the animation mix and the cleaner SCSS structure, the project provided a valuable lesson in the limitations of Fluid Typography and scalability. 
-              I found that clamp() did not scale as aggressively as I intended for very large displays, leaving text smaller than desired in fullscreen mode. 
-              I also experienced that the elements fell more into place on a smaller screen size and therefore looked true to the original poster, but were unfortunately shifted around on the larger one.
-              Quite a challenge!
-            </p>
-        </section>
-        
-          <a href="../projects/oblig2/index.html" class="project-link">OPEN PROJECT</a>
+        <a href="../projects/oblig2/index.html" class="project-link">OPEN PROJECT</a>
     </div>
     <div class="footer">
         <footer>
