@@ -282,3 +282,29 @@ h2 {
   75%  { transform: rotate(270deg); }
   100% { transform: rotate(360deg); }
 }
+
+
+// PRINT — A4 portrait, one page (also works in A3, since they share the same aspect ratio)
+// @page is a top-level rule, it sets the paper size for the browser's print dialog.
+@page {
+  size: A4 portrait;
+  margin: 0;
+}
+
+@media print {
+  // Cover all three states poster.css can set height: auto on
+  #poster-container,
+  #poster-container.viewport-fit,
+  #poster-container.fullscreen {
+    width: 210mm;
+    height: 297mm;
+    overflow: hidden;
+    margin: 0;
+  }
+
+  // min-height: 100vh on .infographic becomes ~420mm in print context, which is too much.
+  // Setting it to 0 allows the content to determine the height instead, which is what we want for print.
+  .infographic {
+    min-height: 0;
+  }
+}

@@ -312,4 +312,21 @@ h2 {
   100% {
     transform: rotate(360deg);
   }
+}
+@page {
+  size: A4 portrait;
+  margin: 0;
+}
+@media print {
+  #poster-container,
+  #poster-container.viewport-fit,
+  #poster-container.fullscreen {
+    width: 210mm;
+    height: 297mm;
+    overflow: hidden;
+    margin: 0;
+  }
+  .infographic {
+    min-height: 0;
+  }
 }/*# sourceMappingURL=styles.css.map */
