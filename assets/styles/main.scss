@@ -253,12 +253,16 @@ li {
     padding: 1rem;
   }
 
+  footer p {
+    font-size: 0.5em;
+  }
+
   .about-content {
     margin: 5rem auto 7rem auto;
   }
 
-  /* Mobile nav dropdown */
 
+  /* Mobile nav dropdown */
   .nav-menu {
     display: flex;
     flex-direction: column;
