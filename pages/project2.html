@@ -50,7 +50,7 @@
             <h2>Design Decisions</h2>
             <ul>
               <li><strong>Visual hierarchy:</strong> The <code>6cqw</code> title anchors the poster, and passive looping animations distribute attention across content zones without competing.</li>
-              <li><strong>Accessibility:</strong> Some text contrast against the blue background could be stronger; the original palette was preserved for fidelity.</li>
+              <li><strong>Accessibility:</strong> <code>prefers-reduced-motion: reduce</code> disables all CSS animations for users who prefer reduced motion; however, this does not affect the SVG animations. Some text contrast against the blue background could be stronger; the original palette was preserved for fidelity.</li>
               <li><strong>Performance:</strong> All animated assets are SVG. CSS <code>transform</code> and <code>opacity</code> animations run on the compositor thread. No animation library was used, only native browser rendering.</li>
             </ul>
         </section>
