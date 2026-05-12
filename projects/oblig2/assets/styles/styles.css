@@ -313,6 +313,17 @@ h2 {
     transform: rotate(360deg);
   }
 }
+@media (prefers-reduced-motion: reduce) {
+  .info-table:hover {
+    animation: none;
+  }
+  .shake:hover {
+    animation: none;
+  }
+  .earth {
+    animation: none;
+  }
+}
 @page {
   size: A4 portrait;
   margin: 0;

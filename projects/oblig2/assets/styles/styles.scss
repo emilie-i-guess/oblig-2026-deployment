@@ -284,6 +284,22 @@ h2 {
 }
 
 
+// ACCESSIBILITY — disable all animations for users who prefer reduced motion
+@media (prefers-reduced-motion: reduce) {
+  .info-table:hover {
+    animation: none;
+  }
+
+  .shake:hover {
+    animation: none;
+  }
+
+  .earth {
+    animation: none;
+  }
+}
+
+
 // PRINT — A4 portrait, one page (also works in A3, since they share the same aspect ratio)
 // @page is a top-level rule, it sets the paper size for the browser's print dialog.
 @page {
