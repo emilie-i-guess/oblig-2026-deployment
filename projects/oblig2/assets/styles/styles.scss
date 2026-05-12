@@ -115,8 +115,28 @@ h2 {
 }
 
 .intro-text {
-  font-size: $card-font-size;
+  font-size: $font-size-base;
   font-style: italic;
+}
+
+.datacenters-text {
+  font-size: $font-size-small;
+  font-style: italic;
+  margin: 4%;
+  position: absolute;
+  top: 17%;
+  line-height: 1cqw;
+}
+
+.electricity-sources {
+  font-size: $font-size-base;
+  text-align: right;
+  font-style: italic;
+  position: absolute;
+  top: 40%;
+  left: 39%;
+  line-height: 1cqw;
+  color: white;
 }
 
 .section {
@@ -130,6 +150,7 @@ h2 {
 .top-half {
   display: flex;
   flex-direction: row;
+  align-items: flex-start;
   text-align: left;
   max-width: 48cqw;
   z-index: 2;
@@ -141,6 +162,7 @@ h2 {
 .floating-right {
   text-align: right;
   right: 10%;
+  margin-top: 2.5cqw;
 }
 
 .floating-left {
@@ -149,14 +171,15 @@ h2 {
   display: flex;
   flex-direction: row;
   position: absolute;
-  top: 45%;
+  top: 44%;
   font-size: $font-size-base;
 }
 
 .floating-left-group {
   display: flex;
   flex-direction: row;
-  gap: 0;
+  gap: 3cqw;
+  transform: translateX(6cqw);
 }
 
 // Scale the inline bouncing-gas SVG with the container
@@ -172,14 +195,15 @@ h2 {
 .info-table {
   background-image: url(../img/flamme.svg);
   background-repeat: no-repeat;
-  background-size: 6.5cqw;
-  background-position: 8cqw 3cqw;
+  background-size: 7cqw;
+  background-position: 9.5cqw 4.5cqw;
   font-size: $font-size-small;
   font-style: italic;
+  color: white;
   max-height: 100%;
   position: absolute;
   top: -16%;
-  left: 180%;
+  left: 62cqw;
   display: flex;
   flex-direction: row;
   gap: 5cqw;
@@ -194,8 +218,8 @@ h2 {
 }
 
 @keyframes zoom {
-  from { background-size: 6.5cqw; }
-  to   { background-size: 9.5cqw; }
+  from { background-size: 7cqw; background-position: 9.5cqw 4.5cqw; }
+  to   { background-size: 9.5cqw; background-position: 9.5cqw 1.5cqw; }
 }
 
 .shake {
@@ -214,8 +238,30 @@ h2 {
   100% { transform: translate(0, 0); }
 }
 
+.pollution-text {
+  display: flex;
+  flex-direction: row;
+  gap: 1cqw;
+  position: absolute;
+  top: 55%;
+  margin-left: 3%;
+  font-size: $font-size-base;
+  font-style: italic;
+}
+
+#pollution-h2 {
+  line-height: 1cqw;
+}
+
 
 // INFOGRAPHIC / CARD SECTION
+
+.infographic-title {
+  top: 65%;
+  left: 4%;
+  position: absolute;
+  font-size: $card-font-size;
+}
 
 .infographic {
   width: 100%;
@@ -229,7 +275,7 @@ h2 {
   position: absolute;
   width: $card-width;
   padding: 1.5cqw;
-  text-align: center;
+  text-align: left;
   z-index: 2;
   font-size: $card-font-size;
   aspect-ratio: 3 / 4;
@@ -252,7 +298,7 @@ h2 {
 .sky    { top: 85%; left: 2%;  }
 .sun    { top: 75%; left: 23%; }
 .money  { top: 80%; left: 40%; }
-.bubble { top: 69%; right: 20%; }
+.bubble { top: 68%; right: 18%; }
 
 // Scale inline SVGs with the container
 .card.sun svg {
@@ -281,6 +327,42 @@ h2 {
   50%  { transform: rotate(180deg); }
   75%  { transform: rotate(270deg); }
   100% { transform: rotate(360deg); }
+}
+
+.footer-text {
+  font-size: 0.9cqw;
+  font-style: italic;
+  text-align: right;
+  display: flex;
+  flex-direction: row;
+  position: absolute;
+  bottom: 0.5%;
+  left: 39%;
+  gap: 12cqw;
+  color: white;
+}
+
+
+.download-poster {
+  gap: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.download-poster p {
+  margin: 0;
+}
+
+.qr-code {
+  position: absolute;
+  bottom: 4%;
+  right: 2%;
+  z-index: 2;
+
+  img {
+    width: 10cqw;
+    height: auto;
+  }
 }
 
 
