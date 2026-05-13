@@ -35,14 +35,14 @@
         <section class="about-section">
             <h2>Concept and Storyboarding</h2>
             <p>
-              Our team brainstormed the arc — apathy → education → empathy → action — and sketched it as a storyboard before any code was written. Some key milestones were scene layout and SVG asset creation, and GSAP timeline wiring per scene. I was primarily responsible for drawing the storyboard, the click-to-clean mechanic and some character animations in Scene 4, the final words section using IntersectionObserver and the Scroll-to-Top functionality. Refinements were made post-submission to Scene 3 with trash generation logic for depth layers, a trash counter on Scene 4, and a colourful text animation on the intro title.
+              Our team brainstormed the arc from apathy → education → empathy → action and sketched it as a storyboard before any code was written. Some key milestones were scene layout and SVG asset creation, and GSAP timeline wiring per scene. I was primarily responsible for drawing the storyboard, the click-to-clean mechanic and some character animations in Scene 4, the final words section using IntersectionObserver and the Scroll-to-Top functionality. Refinements were made post-submission to Scene 3 with trash generation logic for depth layers, a trash counter on Scene 4, and a colourful text animation on the intro title.
             </p>
         </section>
 
         <section class="about-section">
             <h2>Animations and Scroll Interactions</h2>
             <p>
-              GSAP ScrollTrigger drives all scene transitions. Four pinned timelines (<code>tl</code>–<code>tl4</code>) scrub animations to scroll position: characters walking, the bottle drifting away, underwater fauna entering, and the final depth zoom to 18× scale. CSS keyframes handle ambient motion: <code>wave</code> (scene 1), <code>float</code> (scene 2), <code>wiggle</code> (fin). IntersectionObserver has two roles: fading in the dynamically generated trash canvases when they enter the viewport, and triggering the final-words fade-in. Scene 3 trash is generated in JavaScript, with 150 × depth-number items per layer, and then given a continuous GSAP <code>stagger</code> drift to feel alive.
+              GSAP ScrollTrigger drives all scene transitions. Four pinned timelines (<code>tl</code>–<code>tl4</code>) scrub animations to scroll position: characters walking, the bottle drifting away, underwater fauna entering, and the final depth zoom to 18× scale. CSS keyframes handle ambient motion: <code>wave</code> (scene 1), <code>float</code> (scene 2), <code>wiggle</code> (fin). IntersectionObserver has two roles: fading in the dynamically generated trash canvases when they enter the viewport, and triggering the final-words fade-in. Scene 3 trash is generated in JavaScript, with 150 × depth-number items per layer, and then given a continuous GSAP <code>stagger</code> drift to feel alive (<strong>NOTE:</strong> The trash in Scene 3 might not load properly at first in order to reach all the three depth layers, so refreshing the page may be necessary).
             </p>
         </section>
 
