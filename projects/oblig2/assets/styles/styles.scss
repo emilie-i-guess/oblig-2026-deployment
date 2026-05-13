@@ -1,7 +1,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Barriecito&family=Quicksand:wght@300..700&display=swap');
 
-// VARIABLES — sized as cqw so everything scales with the poster container
-
+// VARIABLES
+// All font sizes and margins use cqw so they scale with the poster container width
 $font-weight-default: 600;
 $font-weight-bold: 700;
 $font-style-default: normal;
@@ -10,18 +10,29 @@ $font-size-small: 1.1cqw;
 $font-size-base: 1.5cqw;
 $font-size-large: 2.2cqw;
 $font-size-h1: 6cqw;
+$font-size-footer: 0.9cqw;
 
 $card-width: 20%;
 $card-font-size: 1.2cqw;
 
+$color-primary: blue;
+$color-accent: #2b9348;
+$color-light: white;
 
-// GLOBAL STYLES
+$z-further-behind: -2;
+$z-behind: -1;
+$z-default: 1;
+$z-above: 2;
+
+$margin-sm: 0.75cqw;
+$line-height-tight: 1cqw;
+
 
 :root {
   font-family: "Quicksand", sans-serif;
   font-optical-sizing: auto;
   font-style: $font-style-default;
-  font-size: 16px; 
+  font-size: 16px;
 }
 
 .bold {
@@ -30,13 +41,13 @@ $card-font-size: 1.2cqw;
 }
 
 h2 {
-  font-size: 2.2cqw;
+  font-size: $font-size-large;
 }
 
-// Establish the container context — all descendants can now use cqw
+// container-type enables cqw units for all descendants
 #poster-container {
   position: relative;
-  z-index: 1;
+  z-index: $z-default;
   container-type: inline-size;
 
   > * {
@@ -45,11 +56,10 @@ h2 {
 }
 
 
-// BACKGROUND LAYERS 
-
+// Background layer wrapper — sits behind all content, ignores pointer events
 .bg-svg {
   position: absolute;
-  z-index: -2;
+  z-index: $z-further-behind;
   width: 100%;
   height: auto;
   object-fit: contain;
@@ -59,45 +69,44 @@ h2 {
 
 .top {
   position: absolute;
-  top: -25%;
-  left: 0;
-  z-index: 1;
+  inset-block-start: -25%;
+  inset-inline-start: 0;
+  z-index: $z-default;
   width: 120%;
 }
 
 .new-blue {
   position: absolute;
-  top: -35%;
-  left: -8.25%;
+  inset-block-start: -35%;
+  inset-inline-start: -8.25%;
   width: 150%;
 }
 
 .elvbak {
   position: absolute;
-  top: 72%;
-  left: 0;
+  inset-block-start: 72%;
+  inset-inline-start: 0;
 }
 
 .midbak1 {
   position: absolute;
-  top: 30%;
-  z-index: 1;
+  inset-block-start: 30%;
+  z-index: $z-default;
   width: 100%;
 }
 
 .nedbak {
   position: absolute;
-  top: 159%;
-  left: 0;
-  z-index: -1;
+  inset-block-start: 159%;
+  inset-inline-start: 0;
+  z-index: $z-behind;
 }
 
 .footer {
   position: absolute;
-  bottom: -190%;
-  left: 0;
+  inset-block-end: -190%;
+  inset-inline-start: 0;
 }
-
 
 
 .main-title {
@@ -105,13 +114,13 @@ h2 {
   font-weight: $font-weight-bold;
   font-style: $font-style-default;
   font-size: $font-size-h1;
-  color: blue;
-  margin-bottom: 0.75cqw;
-  z-index: 2;
+  color: $color-primary;
+  margin-block-end: $margin-sm;
+  z-index: $z-above;
 }
 
 .highlight {
-  color: #2b9348;
+  color: $color-accent;
 }
 
 .intro-text {
@@ -124,54 +133,53 @@ h2 {
   font-style: italic;
   margin: 4%;
   position: absolute;
-  top: 17%;
-  line-height: 1cqw;
+  inset-block-start: 17%;
+  line-height: $line-height-tight;
 }
 
 .electricity-sources {
   font-size: $font-size-base;
-  text-align: right;
+  text-align: end;
   font-style: italic;
   position: absolute;
-  top: 40%;
-  left: 39%;
-  line-height: 1cqw;
-  color: white;
+  inset-block-start: 40%;
+  inset-inline-start: 39%;
+  line-height: $line-height-tight;
+  color: $color-light;
 }
 
 .section {
-  margin: 0.75cqw 0;
-  max-width: 80cqw;
+  margin-block: $margin-sm;
+  margin-inline: 0;
+  max-inline-size: 80cqw;
 }
 
-
-// CONTENT FLOW
 
 .top-half {
   display: flex;
   flex-direction: row;
   align-items: flex-start;
-  text-align: left;
-  max-width: 48cqw;
-  z-index: 2;
+  text-align: start;
+  max-inline-size: 48cqw;
+  z-index: $z-above;
   gap: 35%;
   margin: 2%;
   font-size: $font-size-base;
 }
 
 .floating-right {
-  text-align: right;
-  right: 10%;
-  margin-top: 2.5cqw;
+  text-align: end;
+  inset-inline-end: 10%;
+  margin-block-start: 2.5cqw;
 }
 
 .floating-left {
-  text-align: left;
-  margin-left: 3%;
+  text-align: start;
+  margin-inline-start: 3%;
   display: flex;
   flex-direction: row;
   position: absolute;
-  top: 44%;
+  inset-block-start: 44%;
   font-size: $font-size-base;
 }
 
@@ -182,14 +190,14 @@ h2 {
   transform: translateX(6cqw);
 }
 
-// Scale the inline bouncing-gas SVG with the container
+// Inline SVG (bouncing gas) has no intrinsic size — must be set explicitly
 .floating-left-group svg {
   width: 18cqw;
   height: auto;
 }
 
 .general-text {
-  max-width: 15ch;
+  max-inline-size: 15ch;
 }
 
 .info-table {
@@ -199,11 +207,11 @@ h2 {
   background-position: 9.5cqw 4.5cqw;
   font-size: $font-size-small;
   font-style: italic;
-  color: white;
-  max-height: 100%;
+  color: $color-light;
+  max-block-size: 100%;
   position: absolute;
-  top: -16%;
-  left: 62cqw;
+  inset-block-start: -16%;
+  inset-inline-start: 62cqw;
   display: flex;
   flex-direction: row;
   gap: 5cqw;
@@ -223,7 +231,7 @@ h2 {
 }
 
 .shake {
-  max-width: 6.5cqw;
+  max-inline-size: 6.5cqw;
 
   &:hover {
     animation: shake 0.4s;
@@ -243,29 +251,27 @@ h2 {
   flex-direction: row;
   gap: 1cqw;
   position: absolute;
-  top: 55%;
-  margin-left: 3%;
+  inset-block-start: 55%;
+  margin-inline-start: 3%;
   font-size: $font-size-base;
   font-style: italic;
 }
 
 #pollution-h2 {
-  line-height: 1cqw;
+  line-height: $line-height-tight;
 }
 
 
-// INFOGRAPHIC / CARD SECTION
-
 .infographic-title {
-  top: 65%;
-  left: 4%;
   position: absolute;
+  inset-block-start: 65%;
+  inset-inline-start: 4%;
   font-size: $card-font-size;
 }
 
 .infographic {
   width: 100%;
-  min-height: 100vh;
+  min-block-size: 100vh;
   padding: 3cqw;
   overflow: hidden;
   object-fit: contain;
@@ -273,75 +279,70 @@ h2 {
 
 .card {
   position: absolute;
-  width: $card-width;
+  inline-size: $card-width;
   padding: 1.5cqw;
-  text-align: left;
-  z-index: 2;
+  text-align: start;
+  z-index: $z-above;
   font-size: $card-font-size;
   aspect-ratio: 3 / 4;
   object-fit: contain;
   font-style: italic;
 }
 
-.hot-days_text { top: 63%; left: 30%; }
-.weather_text  { top: 85%; left: 20%; }
-.food_text     { top: 61%; right: 4%; }
-.money_text    { top: 85%; right: 20%; }
-.nature_text   { top: 58%; right: 25%; }
-.health_text   { top: 74%; right: 4%; }
-.water_text    { top: 71%; left: 2%; }
+// Card positions — percentages relative to #poster-container
+.hot-days_text { inset-block-start: 63%; inset-inline-start: 30%; }
+.weather_text  { inset-block-start: 85%; inset-inline-start: 20%; }
+.food_text     { inset-block-start: 61%; inset-inline-end: 4%;   }
+.money_text    { inset-block-start: 85%; inset-inline-end: 20%;  }
+.nature_text   { inset-block-start: 58%; inset-inline-end: 25%;  }
+.health_text   { inset-block-start: 74%; inset-inline-end: 4%;   }
+.water_text    { inset-block-start: 71%; inset-inline-start: 2%; }
 
 .animated-cards img {
-  max-width: 50%;
+  max-inline-size: 50%;
 }
 
-.sky    { top: 85%; left: 2%;  }
-.sun    { top: 75%; left: 23%; }
-.money  { top: 80%; left: 40%; }
-.bubble { top: 68%; right: 18%; }
+.sky    { inset-block-start: 85%; inset-inline-start: 2%;  }
+.sun    { inset-block-start: 75%; inset-inline-start: 23%; }
+.money  { inset-block-start: 80%; inset-inline-start: 40%; }
+.bubble { inset-block-start: 68%; inset-inline-end: 18%;   }
 
-// Scale inline SVGs with the container
 .card.sun svg {
   width: 7cqw;
   height: 7cqw;
 }
 
 .card.money svg {
-  width: 40cqw;
-  height: auto;
+  inline-size: 40cqw;
+  block-size: auto;
 }
 
 .earth {
-  top: 70%;
-  left: 45%;
+  inset-block-start: 70%;
+  inset-inline-start: 45%;
   animation: kloden 8s linear infinite;
 
   img {
-    max-width: 120%;
+    max-inline-size: 120%;
   }
 }
 
 @keyframes kloden {
-  0%   { transform: rotate(0deg); }
-  25%  { transform: rotate(90deg); }
-  50%  { transform: rotate(180deg); }
-  75%  { transform: rotate(270deg); }
-  100% { transform: rotate(360deg); }
+  to { transform: rotate(360deg); }
 }
 
 .footer-text {
-  font-size: 0.9cqw;
+  font-size: $font-size-footer;
   font-style: italic;
-  text-align: right;
+  text-align: end;
   display: flex;
   flex-direction: row;
   position: absolute;
-  bottom: 0.5%;
-  left: 39%;
+  inset-block-end: 0.5%;
+  inset-inline-start: 39%;
   gap: 12cqw;
-  color: white;
+  color: $color-light;
 }
-
 
 .download-poster {
   gap: 0;
@@ -355,9 +356,9 @@ h2 {
 
 .qr-code {
   position: absolute;
-  bottom: 4%;
-  right: 2%;
-  z-index: 2;
+  inset-block-end: 4%;
+  inset-inline-end: 2%;
+  z-index: $z-above;
 
   img {
     width: 10cqw;
@@ -366,12 +367,8 @@ h2 {
 }
 
 
-// ACCESSIBILITY — disable all animations for users who prefer reduced motion
 @media (prefers-reduced-motion: reduce) {
-  .info-table:hover {
-    animation: none;
-  }
-
+  .info-table:hover,
   .shake:hover {
     animation: none;
   }
@@ -382,15 +379,13 @@ h2 {
 }
 
 
-// PRINT — A4 portrait, one page (also works in A3, since they share the same aspect ratio)
-// @page is a top-level rule, it sets the paper size for the browser's print dialog.
+// @page sets the paper size in the browser's print dialog
 @page {
   size: A4 portrait;
   margin: 0;
 }
 
 @media print {
-  // Cover all three states poster.css can set height: auto on
   #poster-container,
   #poster-container.viewport-fit,
   #poster-container.fullscreen {
@@ -400,9 +395,8 @@ h2 {
     margin: 0;
   }
 
-  // min-height: 100vh on .infographic becomes ~420mm in print context, which is too much.
-  // Setting it to 0 allows the content to determine the height instead, which is what we want for print.
+  // min-block-size: 100vh resolves to ~420mm in print — too tall for one page.
   .infographic {
-    min-height: 0;
+    min-block-size: 0;
   }
 }
